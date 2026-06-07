@@ -919,11 +919,21 @@ setInterval(checkDailyReset,60000);
 window.saveCart=function(){localStorage.setItem('t2l_cart',JSON.stringify(cart))};
 window.saveOrders=function(){localStorage.setItem('t2l_orders',JSON.stringify(orders))};
 
+const VALID_CATS=new Set(['pizza','tacos','burger','zinger','pida','calzone','poutine','frites','nachos','salades','plats','drinks','extras']);
+
 async function loadMenuFromFirestore(){
   try{
     const snap=await getDocs(collection(db,'products'));
     MENU=[];
-    snap.forEach(d=>{MENU.push({id:d.id,...d.data()})});
+    snap.forEach(d=>{
+      const data=d.data();
+      const name=(data.name||'').trim();
+      const cat=(data.cat||'').toLowerCase().trim();
+      const price=parseFloat(data.price)||0;
+      if(!name||!VALID_CATS.has(cat))return;
+      if(!data.sizes&&price<50)return;
+      MENU.push({id:d.id,...data,name,cat});
+    });
     MENU.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
     renderMenu(currentFilter);
   } catch(e){
