@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TACOS 2 LYON — Chez Mimoza</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;900&family=Noto+Sans+Arabic:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--orange:#E8431A;--orange-dark:#C23310;--orange-light:#FF6B3D;--green:#2D7A5E;--green-light:#3DA07A;--black:#0D0D0D;--white:#FAFAF8;--card-bg:#1A1A1A;--card-bg2:#222}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat','Noto Sans Arabic',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--black)}::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px}
+.ar{font-family:'Noto Sans Arabic',sans-serif;direction:rtl}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0.7rem 1.5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(13,13,13,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(232,67,26,0.2);direction:ltr!important}
+.nav-logo{display:flex;align-items:center;gap:0.8rem;text-decoration:none}
+.nav-logo-img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--orange);background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.nav-logo-img img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.nav-logo-img.placeholder{font-family:'Bebas Neue',cursive;font-size:0.9rem;color:var(--orange);background:#fff;text-align:center}
+.nav-logo-text{font-family:'Bebas Neue',cursive;font-size:1.4rem;color:var(--orange);letter-spacing:3px;line-height:1}
+.nav-logo-text small{display:block;font-size:0.55rem;color:rgba(255,255,255,0.4);letter-spacing:2px;font-family:'Montserrat',sans-serif;font-weight:600}
+.nav-links{display:flex;gap:1.5rem;list-style:none;align-items:center}
+.nav-links a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:0.82rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:color 0.3s}
+.nav-links a:hover{color:var(--orange)}
+.nav-right{display:flex;align-items:center;gap:0.6rem;direction:ltr!important;flex-shrink:0}
+.nav-cart-btn{position:relative;background:var(--orange);border:none;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all 0.3s;flex-shrink:0}
+.nav-cart-btn:hover{background:var(--orange-dark);transform:scale(1.08)}
+.nav-cart-badge{position:absolute;top:-4px;right:-4px;background:#fff;color:var(--orange);border-radius:50%;width:18px;height:18px;font-size:0.65rem;font-weight:900;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--orange)}
+.nav-menu-btn{background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.7);width:40px;height:40px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:all 0.3s;flex-shrink:0}
+.nav-menu-btn:hover{border-color:var(--orange);color:var(--orange)}
+.nav-menu-btn span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;transition:all 0.3s}
+.dropdown-menu{position:fixed;top:64px;right:1rem;left:auto;background:var(--card-bg);border:1px solid rgba(255,255,255,0.1);border-radius:16px;min-width:190px;max-width:calc(100vw - 2rem);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.5);opacity:0;pointer-events:none;transform:translateY(-10px);transition:all 0.3s;z-index:9999}
+.dropdown-menu.open{opacity:1;pointer-events:all;transform:translateY(0)}
+.dropdown-item{display:block;padding:0.8rem 1.2rem;color:rgba(255,255,255,0.65);font-size:0.82rem;font-weight:600;text-decoration:none;cursor:pointer;border:none;background:transparent;width:100%;text-align:left;transition:all 0.2s;letter-spacing:0.5px}
+.dropdown-item:hover{background:rgba(232,67,26,0.12);color:var(--orange)}
+.dropdown-divider{height:1px;background:rgba(255,255,255,0.08);margin:0.3rem 0}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 30% 50%, rgba(232,67,26,0.13) 0%, transparent 60%), radial-gradient(ellipse at 70% 80%, rgba(45,122,94,0.08) 0%, transparent 50%), var(--black)}
+.hero-bg-pattern{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(232,67,26,0.025) 40px, rgba(232,67,26,0.025) 41px);pointer-events:none}
+.hero-content{text-align:center;z-index:2;padding:2rem;animation:heroIn 0.9s ease-out}
+@keyframes heroIn{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+.hero-logo{width:140px;height:140px;border-radius:50%;border:4px solid var(--orange);margin:0 auto 1.5rem;overflow:hidden;background:#fff;box-shadow:0 0 60px rgba(232,67,26,0.25);display:flex;align-items:center;justify-content:center;transition:all 0.3s;position:relative}
+.hero-logo:hover{box-shadow:0 0 80px rgba(232,67,26,0.4);transform:scale(1.04)}
+.hero-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hero-logo-placeholder{font-family:'Bebas Neue',cursive;font-size:1.4rem;color:var(--orange);text-align:center;line-height:1.3}
+
+.hero-badge{display:inline-block;background:rgba(232,67,26,0.12);border:1px solid rgba(232,67,26,0.35);color:var(--orange);padding:0.35rem 1rem;border-radius:50px;font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.2rem}
+.hero-title{font-family:'Bebas Neue',cursive;font-size:clamp(3.5rem,11vw,8.5rem);line-height:0.92;letter-spacing:4px;margin-bottom:0.4rem}
+.hero-title .accent{color:var(--orange);display:block}
+.hero-sub{font-size:clamp(0.85rem,2.5vw,1.1rem);color:rgba(255,255,255,0.45);margin-bottom:0.4rem;letter-spacing:4px;font-style:italic}
+.hero-tagline{font-size:0.82rem;color:rgba(255,255,255,0.3);letter-spacing:2px;text-transform:uppercase;margin-bottom:2rem}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--orange);color:#fff;border:none;padding:0.9rem 2.2rem;border-radius:50px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;text-decoration:none;letter-spacing:1px;transition:all 0.3s;display:inline-block}
+.btn-primary:hover{background:var(--orange-dark);transform:translateY(-3px);box-shadow:0 10px 28px rgba(232,67,26,0.35)}
+.btn-secondary{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.25);padding:0.9rem 2.2rem;border-radius:50px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;letter-spacing:1px;transition:all 0.3s;display:inline-block;text-decoration:none}
+.btn-secondary:hover{border-color:#fff;transform:translateY(-3px)}
+.hero-scroll{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.4rem;color:rgba(255,255,255,0.25);font-size:0.7rem;letter-spacing:2px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+.lang-toggle{position:fixed;bottom:1.5rem;left:1.5rem;z-index:900;background:var(--card-bg);border:1.5px solid rgba(255,255,255,0.12);border-radius:50px;display:flex;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.4)}
+.lang-btn{padding:0.5rem 1rem;border:none;background:transparent;color:rgba(255,255,255,0.5);font-size:0.78rem;font-weight:700;cursor:pointer;letter-spacing:1px;transition:all 0.3s}
+.lang-btn.active{background:var(--orange);color:#fff}
+
+/* Size selector - same style as lang toggle */
+.size-toggle{display:inline-flex;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.1);border-radius:50px;overflow:hidden;margin:0.6rem 0 0.85rem;flex-shrink:0}
+.size-btn{padding:0.32rem 0.85rem;border:none;background:transparent;color:rgba(255,255,255,0.45);font-size:0.72rem;font-weight:700;cursor:pointer;letter-spacing:1px;transition:all 0.25s;font-family:'Montserrat',sans-serif}
+.size-btn.active{background:var(--orange);color:#fff;border-radius:50px}
+.menu-card-price-wrap{display:flex;flex-direction:column;gap:0.1rem}
+.menu-card-price-label{font-size:0.62rem;color:rgba(255,255,255,0.3);letter-spacing:1px;font-weight:600}
+.supp-select{width:100%;background:rgba(255,255,255,0.05);border:1.5px solid rgba(232,67,26,0.25);color:rgba(255,255,255,0.8);padding:0.42rem 0.7rem;border-radius:10px;font-family:'Montserrat',sans-serif;font-size:0.74rem;font-weight:600;cursor:pointer;outline:none;transition:border-color 0.3s;margin-bottom:0.6rem;appearance:auto}
+.supp-select:focus{border-color:var(--orange)}
+.supp-select option{background:#1A1A1A;color:#fff}
+.supp-label{font-size:0.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(232,67,26,0.7);margin-bottom:0.25rem;display:block}
+
+.section{padding:5rem 1.5rem}
+.section-header{text-align:center;margin-bottom:3rem}
+.section-tag{display:inline-block;color:var(--orange);font-size:0.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:0.8rem}
+.section-title{font-family:'Bebas Neue',cursive;font-size:clamp(2.2rem,5vw,4rem);letter-spacing:3px;line-height:1}
+.section-title span{color:var(--orange)}
+.section-desc{color:rgba(255,255,255,0.45);max-width:480px;margin:0.8rem auto 0;font-size:0.88rem;line-height:1.6}
+
+.menu-filters{display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.filter-btn{background:transparent;border:1.5px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.45);padding:0.55rem 1.3rem;border-radius:50px;font-family:'Montserrat',sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:1px;cursor:pointer;transition:all 0.3s;text-transform:uppercase}
+.filter-btn.active,.filter-btn:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.3rem;max-width:1200px;margin:0 auto}
+.menu-card{background:var(--card-bg);border:1px solid rgba(255,255,255,0.05);border-radius:18px;overflow:hidden;transition:all 0.35s;position:relative}
+.menu-card:hover{transform:translateY(-7px);border-color:rgba(232,67,26,0.28);box-shadow:0 18px 50px rgba(232,67,26,0.12)}
+.menu-card-img{height:170px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, rgba(232,67,26,0.09), rgba(45,122,94,0.04));position:relative;overflow:hidden}
+.menu-card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom, transparent 50%, var(--card-bg))}
+.menu-card-badge{position:absolute;top:0.8rem;right:0.8rem;background:var(--orange);color:#fff;padding:0.25rem 0.6rem;border-radius:50px;font-size:0.68rem;font-weight:700;letter-spacing:1px;z-index:1}
+.menu-card-body{padding:1.1rem}
+.menu-card-cat{color:var(--orange);font-size:0.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.3rem}
+.menu-card-name{font-family:'Bebas Neue',cursive;font-size:1.3rem;letter-spacing:2px;margin-bottom:0.35rem}
+.menu-card-desc{color:rgba(255,255,255,0.38);font-size:0.78rem;line-height:1.5;margin-bottom:0.9rem}
+.menu-card-footer{display:flex;justify-content:space-between;align-items:center}
+.menu-card-price{font-family:'Bebas Neue',cursive;font-size:1.7rem;color:var(--orange);letter-spacing:2px}
+.add-btn{background:var(--orange);color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s}
+.add-btn:hover{background:var(--orange-dark);transform:scale(1.1)}
+
+.branches-section{background:rgba(255,255,255,0.015);border-top:1px solid rgba(255,255,255,0.05)}
+.branches-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;max-width:1000px;margin:0 auto}
+.branch-card{background:var(--card-bg);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:1.4rem;text-align:center;transition:all 0.3s;border-top:3px solid var(--orange)}
+.branch-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(232,67,26,0.1)}
+.branch-icon{font-size:1.8rem;margin-bottom:0.6rem}
+.branch-name{font-family:'Bebas Neue',cursive;font-size:1.2rem;letter-spacing:2px;color:var(--orange);margin-bottom:0.3rem}
+.branch-phone{font-size:0.9rem;font-weight:700;color:#fff;margin-bottom:0.2rem}
+.branch-phone a{color:inherit;text-decoration:none;transition:color 0.3s}
+.branch-phone a:hover{color:var(--orange)}
+
+.footer{background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.05);padding:3rem 2rem;text-align:center}
+.footer-logo{font-family:'Bebas Neue',cursive;font-size:1.8rem;letter-spacing:4px;color:var(--orange);margin-bottom:0.3rem}
+.footer-sub{color:rgba(255,255,255,0.28);margin-bottom:1.2rem;font-size:0.85rem;font-style:italic}
+.footer-social{margin-bottom:1rem}
+.footer-social a{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(232,67,26,0.12);border:1px solid rgba(232,67,26,0.25);color:var(--orange);padding:0.5rem 1.2rem;border-radius:50px;text-decoration:none;font-size:0.82rem;font-weight:600;transition:all 0.3s;letter-spacing:0.5px}
+.footer-social a:hover{background:var(--orange);color:#fff}
+.footer-copy{color:rgba(255,255,255,0.18);font-size:0.72rem;margin-top:1rem}
+
+.cart-sidebar{position:fixed;right:-430px;top:0;bottom:0;width:420px;background:var(--card-bg);border-left:1px solid rgba(255,255,255,0.08);z-index:2000;transition:right 0.4s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,0.5)}
+.cart-sidebar.open{right:0}
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:1999;opacity:0;pointer-events:none;transition:opacity 0.4s;backdrop-filter:blur(4px)}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-header{padding:1.3rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;justify-content:space-between;align-items:center}
+.cart-title{font-family:'Bebas Neue',cursive;font-size:1.6rem;letter-spacing:3px}
+.cart-close{background:rgba(255,255,255,0.08);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center}
+.cart-close:hover{background:var(--orange)}
+.cart-items{flex:1;overflow-y:auto;padding:1rem}
+.cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:0.8rem;color:rgba(255,255,255,0.25)}
+.cart-item{display:flex;gap:0.9rem;padding:0.9rem;background:rgba(255,255,255,0.035);border-radius:12px;margin-bottom:0.7rem;border:1px solid rgba(255,255,255,0.05)}
+.cart-item-emoji{width:46px;height:46px;background:rgba(232,67,26,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-name{font-weight:700;font-size:0.88rem;margin-bottom:0.25rem}
+.cart-item-price{color:var(--orange);font-weight:600;font-size:0.82rem}
+.cart-item-qty{display:flex;align-items:center;gap:0.5rem;margin-top:0.4rem}
+.qty-btn{background:rgba(255,255,255,0.08);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.qty-btn:hover{background:var(--orange)}
+.qty-val{font-weight:700;font-size:0.88rem;min-width:18px;text-align:center}
+.delete-item-btn{background:transparent;border:none;color:rgba(255,255,255,0.18);cursor:pointer;font-size:1rem;transition:color 0.2s;padding:0.2rem;margin-left:auto}
+.delete-item-btn:hover{color:#FF4444}
+.cart-footer{padding:1.3rem 1.5rem;border-top:1px solid rgba(255,255,255,0.07)}
+.cart-row{display:flex;justify-content:space-between;font-size:0.82rem;color:rgba(255,255,255,0.45);margin-bottom:0.4rem}
+.cart-total-row{display:flex;justify-content:space-between;font-family:'Bebas Neue',cursive;font-size:1.4rem;letter-spacing:2px;padding-top:0.7rem;border-top:1px solid rgba(255,255,255,0.08);margin-bottom:1rem}
+.cart-total-row span:last-child{color:var(--orange)}
+.checkout-btn{width:100%;background:var(--orange);color:#fff;border:none;padding:0.9rem;border-radius:50px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;letter-spacing:1px;transition:all 0.3s}
+.checkout-btn:hover{background:var(--orange-dark)}
+
+.modal{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.modal.open{opacity:1;pointer-events:all}
+.modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.88);backdrop-filter:blur(8px)}
+.modal-box{background:var(--card-bg);border:1px solid rgba(255,255,255,0.09);border-radius:22px;padding:2.2rem;width:100%;max-width:520px;position:relative;z-index:1;transform:scale(0.92);transition:transform 0.3s;max-height:90vh;overflow-y:auto}
+.modal.open .modal-box{transform:scale(1)}
+.modal-title{font-family:'Bebas Neue',cursive;font-size:2rem;letter-spacing:3px;margin-bottom:0.4rem}
+.modal-sub{color:rgba(255,255,255,0.38);font-size:0.83rem;margin-bottom:1.8rem}
+.form-group{margin-bottom:1.1rem}
+.form-label{display:block;font-size:0.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:0.45rem}
+.form-input{width:100%;background:rgba(255,255,255,0.055);border:1.5px solid rgba(255,255,255,0.09);color:#fff;padding:0.85rem 1rem;border-radius:11px;font-family:'Montserrat',sans-serif;font-size:0.88rem;transition:border-color 0.3s;outline:none}
+.form-input:focus{border-color:var(--orange)}
+.form-input::placeholder{color:rgba(255,255,255,0.18)}
+.form-input option{background:#1A1A1A;color:#fff}
+textarea.form-input{resize:vertical;min-height:75px}
+.modal-close{position:absolute;top:1.3rem;right:1.3rem;background:rgba(255,255,255,0.07);border:none;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem;transition:all 0.3s;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--orange)}
+.order-summary-mini{background:rgba(232,67,26,0.07);border:1px solid rgba(232,67,26,0.18);border-radius:11px;padding:0.9rem;margin-bottom:1.3rem}
+.order-summary-mini h4{font-size:0.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange);margin-bottom:0.7rem}
+.order-item-line{display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:0.28rem;color:rgba(255,255,255,0.65)}
+.order-total-line{display:flex;justify-content:space-between;font-weight:700;padding-top:0.5rem;border-top:1px solid rgba(232,67,26,0.18);margin-top:0.4rem;color:var(--orange)}
+.success-box{text-align:center;padding:1rem 0}
+.success-icon{font-size:3.5rem;margin-bottom:0.8rem;display:block}
+.success-title{font-family:'Bebas Neue',cursive;font-size:2.2rem;letter-spacing:3px;color:var(--green-light);margin-bottom:0.4rem}
+.success-msg{color:rgba(255,255,255,0.45);font-size:0.88rem;line-height:1.6}
+.success-order-id{display:inline-block;background:rgba(45,122,94,0.12);border:1px solid rgba(45,122,94,0.28);color:var(--green-light);padding:0.45rem 1.3rem;border-radius:50px;font-family:'Bebas Neue',cursive;font-size:1.15rem;letter-spacing:2px;margin:1.2rem 0}
+
+.admin-panel{background:var(--black);min-height:100vh;padding:7rem 1.5rem 4rem}
+.admin-login{max-width:400px;margin:0 auto;text-align:center;padding:3rem 2rem}
+.admin-header{display:flex;justify-content:space-between;align-items:flex-start;max-width:1200px;margin:0 auto 2.5rem;flex-wrap:wrap;gap:1rem}
+.admin-header-title{font-family:'Bebas Neue',cursive;font-size:2.2rem;letter-spacing:4px}
+.admin-header-title span{color:var(--orange)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.2rem;max-width:1200px;margin:0 auto 2.5rem}
+.stat-card{background:var(--card-bg);border:1px solid rgba(255,255,255,0.05);border-radius:18px;padding:1.3rem;transition:transform 0.3s;border-left:3px solid var(--orange)}
+.stat-card:hover{transform:translateY(-4px)}
+.stat-label{font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.38);margin-bottom:0.4rem}
+.stat-value{font-family:'Bebas Neue',cursive;font-size:2.2rem;letter-spacing:2px;color:var(--orange)}
+.stat-sub{font-size:0.75rem;color:rgba(255,255,255,0.25);margin-top:0.15rem}
+.admin-tabs{display:flex;gap:0.6rem;max-width:1200px;margin:0 auto 2rem;border-bottom:1px solid rgba(255,255,255,0.07);padding-bottom:0.5rem;flex-wrap:wrap}
+.admin-tab{background:transparent;border:none;color:rgba(255,255,255,0.4);font-family:'Montserrat',sans-serif;font-size:0.82rem;font-weight:700;letter-spacing:1px;padding:0.5rem 1.2rem;cursor:pointer;border-radius:8px 8px 0 0;transition:all 0.3s;text-transform:uppercase}
+.admin-tab.active{color:var(--orange);background:rgba(232,67,26,0.1);border-bottom:2px solid var(--orange)}
+.admin-tab-content{max-width:1200px;margin:0 auto;display:none}
+.admin-tab-content.active{display:block}
+.orders-section-title{font-family:'Bebas Neue',cursive;font-size:1.4rem;letter-spacing:3px;margin-bottom:1.3rem;display:flex;align-items:center;gap:0.8rem}
+.orders-section-title .dot{width:9px;height:9px;background:var(--orange);border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+.order-card{background:var(--card-bg);border:1px solid rgba(255,255,255,0.05);border-radius:14px;padding:1.3rem;margin-bottom:0.9rem;transition:all 0.3s}
+.order-card:hover{border-color:rgba(232,67,26,0.18)}
+.order-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.9rem;flex-wrap:wrap;gap:0.4rem}
+.order-id{font-family:'Bebas Neue',cursive;font-size:1.1rem;letter-spacing:2px;color:var(--orange)}
+.order-time{font-size:0.72rem;color:rgba(255,255,255,0.28)}
+.order-customer{font-weight:700;font-size:0.88rem}
+.order-phone,.order-address{color:rgba(255,255,255,0.45);font-size:0.78rem}
+.order-address{font-style:italic}
+.order-items-list{display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.7rem 0}
+.order-item-chip{background:rgba(255,255,255,0.055);border-radius:50px;padding:0.25rem 0.7rem;font-size:0.72rem;color:rgba(255,255,255,0.65)}
+.order-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem}
+.order-amount{font-family:'Bebas Neue',cursive;font-size:1.4rem;letter-spacing:2px}
+.order-amount span{color:var(--orange)}
+.status-select{background:rgba(255,255,255,0.055);border:1.5px solid rgba(255,255,255,0.09);color:#fff;padding:0.45rem 0.9rem;border-radius:50px;font-family:'Montserrat',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;outline:none;transition:border-color 0.3s}
+.status-select:focus{border-color:var(--orange)}
+.status-badge{display:inline-block;padding:0.35rem 0.9rem;border-radius:50px;font-size:0.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.status-review{background:rgba(255,200,0,0.12);color:#FFC800;border:1px solid rgba(255,200,0,0.28)}
+.status-prep{background:rgba(232,67,26,0.12);color:var(--orange-light);border:1px solid rgba(232,67,26,0.28)}
+.status-ready{background:rgba(45,122,94,0.12);color:var(--green-light);border:1px solid rgba(45,122,94,0.28)}
+.status-delivered{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.38);border:1px solid rgba(255,255,255,0.09)}
+.no-orders{text-align:center;padding:3rem;color:rgba(255,255,255,0.18)}
+.del-order-btn{background:rgba(255,68,68,0.08);border:1px solid rgba(255,68,68,0.2);color:#FF4444;padding:0.4rem 0.85rem;border-radius:50px;font-size:0.72rem;font-weight:700;cursor:pointer;font-family:"Montserrat",sans-serif;transition:all 0.2s;letter-spacing:0.5px}
+.del-order-btn:hover{background:#FF4444;color:#fff;border-color:#FF4444}
+.admin-actions{display:flex;gap:0.7rem;align-items:center;flex-wrap:wrap}
+.logout-btn{background:rgba(255,255,255,0.055);border:1px solid rgba(255,255,255,0.09);color:rgba(255,255,255,0.45);padding:0.55rem 1.1rem;border-radius:50px;font-size:0.78rem;cursor:pointer;font-family:'Montserrat',sans-serif;transition:all 0.3s}
+.logout-btn:hover{border-color:rgba(255,68,68,0.45);color:#FF4444}
+.refresh-btn{background:rgba(232,67,26,0.09);border:1px solid rgba(232,67,26,0.28);color:var(--orange);padding:0.55rem 1.1rem;border-radius:50px;font-size:0.78rem;cursor:pointer;font-family:'Montserrat',sans-serif;transition:all 0.3s}
+.refresh-btn:hover{background:var(--orange);color:#fff}
+
+.product-form{background:var(--card-bg2);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:1.5rem;margin-bottom:2rem}
+.product-form-title{font-family:'Bebas Neue',cursive;font-size:1.4rem;letter-spacing:2px;margin-bottom:1.2rem;color:var(--orange)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-full{grid-column:1/-1}
+.product-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.product-admin-card{background:var(--card-bg);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:1.1rem;display:flex;gap:1rem;align-items:flex-start;transition:all 0.3s}
+.product-admin-card:hover{border-color:rgba(232,67,26,0.2)}
+.product-admin-emoji{width:44px;height:44px;background:rgba(232,67,26,0.09);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.product-admin-info{flex:1}
+.product-admin-name{font-weight:700;font-size:0.9rem;margin-bottom:0.2rem}
+.product-admin-cat{color:var(--orange);font-size:0.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.product-admin-price{font-family:'Bebas Neue',cursive;font-size:1.3rem;color:var(--orange);letter-spacing:1px}
+.product-admin-actions{display:flex;gap:0.5rem;margin-top:0.5rem}
+.edit-prod-btn{background:rgba(232,67,26,0.1);border:1px solid rgba(232,67,26,0.25);color:var(--orange);padding:0.3rem 0.7rem;border-radius:8px;font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.edit-prod-btn:hover{background:var(--orange);color:#fff}
+.del-prod-btn{background:rgba(255,68,68,0.08);border:1px solid rgba(255,68,68,0.2);color:#FF4444;padding:0.3rem 0.7rem;border-radius:8px;font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.del-prod-btn:hover{background:#FF4444;color:#fff}
+
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--card-bg);border:1px solid rgba(45,122,94,0.35);border-radius:12px;padding:0.9rem 1.3rem;display:flex;align-items:center;gap:0.7rem;z-index:5000;transform:translateY(100px);opacity:0;transition:all 0.4s;max-width:290px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-msg{font-size:0.82rem;font-weight:600}
+
+.page{display:none}
+.page.active{display:block}
+#page-home{display:block}
+
+@media(max-width:768px){
+.cart-sidebar{width:100%;right:-100%}
+.nav-links{display:none}
+.hero-title{font-size:3.5rem}
+.admin-header{flex-direction:column}
+.menu-grid{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.form-full{grid-column:1}
+}
+
+/* ===== QR SYSTEM STYLES ===== */
+.table-banner{background:linear-gradient(135deg,rgba(232,67,26,0.18),rgba(45,122,94,0.1));border:1px solid rgba(232,67,26,0.35);border-radius:14px;padding:0.9rem 1.4rem;margin:0 1.5rem;display:flex;align-items:center;gap:1rem;margin-top:72px;position:relative;z-index:10;animation:slideDown 0.5s ease-out}
+@keyframes slideDown{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+.table-banner-icon{font-size:2rem;flex-shrink:0}
+.table-banner-text{flex:1}
+.table-banner-title{font-family:'Bebas Neue',cursive;font-size:1.1rem;letter-spacing:2px;color:var(--orange)}
+.table-banner-sub{font-size:0.75rem;color:rgba(255,255,255,0.5)}
+.table-banner-num{font-family:'Bebas Neue',cursive;font-size:2.2rem;color:var(--orange);letter-spacing:2px;flex-shrink:0}
+
+.qr-modal{position:fixed;inset:0;z-index:4000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.qr-modal.open{opacity:1;pointer-events:all}
+.qr-modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.92);backdrop-filter:blur(10px)}
+.qr-modal-box{background:var(--card-bg);border:1px solid rgba(232,67,26,0.25);border-radius:24px;padding:2rem;width:100%;max-width:380px;position:relative;z-index:1;text-align:center;transform:scale(0.9);transition:transform 0.3s}
+.qr-modal.open .qr-modal-box{transform:scale(1)}
+.qr-modal-title{font-family:'Bebas Neue',cursive;font-size:1.8rem;letter-spacing:3px;color:var(--orange);margin-bottom:0.3rem}
+.qr-modal-sub{color:rgba(255,255,255,0.4);font-size:0.8rem;margin-bottom:1.5rem}
+.qr-code-wrapper{background:#fff;border-radius:16px;padding:1.2rem;display:inline-block;margin-bottom:1.2rem;box-shadow:0 8px 30px rgba(232,67,26,0.2)}
+.qr-order-info{background:rgba(232,67,26,0.07);border:1px solid rgba(232,67,26,0.18);border-radius:12px;padding:1rem;margin-bottom:1.2rem;text-align:left}
+.qr-order-info-id{font-family:'Bebas Neue',cursive;font-size:1.3rem;color:var(--orange);letter-spacing:2px}
+.qr-order-info-items{font-size:0.78rem;color:rgba(255,255,255,0.55);margin-top:0.3rem;line-height:1.6}
+.qr-order-info-total{font-family:'Bebas Neue',cursive;font-size:1.1rem;color:#fff;margin-top:0.5rem;letter-spacing:1px}
+.qr-hint{font-size:0.75rem;color:rgba(255,255,255,0.3);margin-top:0.5rem}
+
+/* Cashier Page */
+.cashier-page{background:var(--black);min-height:100vh;padding:7rem 1.5rem 4rem}
+.cashier-container{max-width:600px;margin:0 auto}
+.cashier-header{text-align:center;margin-bottom:2.5rem}
+.cashier-title{font-family:'Bebas Neue',cursive;font-size:2.5rem;letter-spacing:4px;color:var(--orange)}
+.cashier-sub{color:rgba(255,255,255,0.35);font-size:0.85rem;margin-top:0.3rem}
+.scanner-box{background:var(--card-bg);border:2px dashed rgba(232,67,26,0.4);border-radius:20px;padding:2rem;text-align:center;margin-bottom:2rem;transition:border-color 0.3s}
+.scanner-box.scanning{border-color:var(--orange);border-style:solid}
+.scanner-preview{width:100%;max-width:340px;margin:0 auto;border-radius:12px;overflow:hidden}
+#cashier-qr-reader{width:100%}
+.scanner-btn{background:var(--orange);color:#fff;border:none;padding:0.9rem 2.5rem;border-radius:50px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;transition:all 0.3s;letter-spacing:1px}
+.scanner-btn:hover{background:var(--orange-dark);transform:translateY(-2px)}
+.scanner-btn.stop{background:rgba(255,68,68,0.15);color:#FF4444;border:1px solid rgba(255,68,68,0.3)}
+.scanner-btn.stop:hover{background:#FF4444;color:#fff}
+.scanned-order{background:var(--card-bg);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:1.5rem;animation:fadeIn 0.4s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.scanned-order-id{font-family:'Bebas Neue',cursive;font-size:2rem;color:var(--orange);letter-spacing:3px;margin-bottom:0.3rem}
+.scanned-customer{font-weight:700;font-size:1rem;margin-bottom:0.2rem}
+.scanned-items{display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.9rem 0}
+.scanned-chip{background:rgba(232,67,26,0.1);border:1px solid rgba(232,67,26,0.2);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.78rem;color:rgba(255,255,255,0.8)}
+.scanned-total{font-family:'Bebas Neue',cursive;font-size:1.5rem;letter-spacing:2px;color:#fff}
+.scanned-total span{color:var(--orange)}
+.confirm-order-btn{width:100%;background:var(--green);color:#fff;border:none;padding:1rem;border-radius:50px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;margin-top:1.2rem;transition:all 0.3s;letter-spacing:1px}
+.confirm-order-btn:hover{background:var(--green-light);transform:translateY(-2px)}
+.already-confirmed{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.1);width:100%;padding:1rem;border-radius:50px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.9rem;margin-top:1.2rem;text-align:center;letter-spacing:1px}
+
+/* Kitchen Page */
+.kitchen-page{background:#0a0a0a;min-height:100vh;padding:5rem 1rem 2rem}
+.kitchen-header{text-align:center;margin-bottom:2rem;padding:0 1rem}
+.kitchen-title{font-family:'Bebas Neue',cursive;font-size:3rem;letter-spacing:6px;color:var(--orange)}
+.kitchen-subtitle{color:rgba(255,255,255,0.3);font-size:0.8rem;letter-spacing:3px;text-transform:uppercase;margin-top:0.2rem}
+.kitchen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;max-width:1400px;margin:0 auto}
+.kitchen-card{background:#141414;border:2px solid rgba(232,67,26,0.25);border-radius:20px;padding:1.3rem;position:relative;animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes popIn{from{opacity:0;transform:scale(0.85)}to{opacity:1;transform:scale(1)}}
+.kitchen-card.status-prep{border-color:var(--orange);box-shadow:0 0 20px rgba(232,67,26,0.15)}
+.kitchen-card.status-ready{border-color:var(--green);box-shadow:0 0 20px rgba(45,122,94,0.15);opacity:0.6}
+.kitchen-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.9rem}
+.kitchen-order-id{font-family:'Bebas Neue',cursive;font-size:1.4rem;letter-spacing:3px;color:var(--orange)}
+.kitchen-time{font-size:0.75rem;color:rgba(255,255,255,0.3)}
+.kitchen-table-badge{background:rgba(232,67,26,0.15);border:1px solid rgba(232,67,26,0.3);color:var(--orange);padding:0.25rem 0.7rem;border-radius:50px;font-size:0.72rem;font-weight:700;letter-spacing:1px}
+.kitchen-items{margin-bottom:1rem}
+.kitchen-item-row{display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.kitchen-item-row:last-child{border-bottom:none}
+.kitchen-item-name{font-weight:700;font-size:0.9rem}
+.kitchen-item-qty{font-family:'Bebas Neue',cursive;font-size:1.3rem;color:var(--orange);letter-spacing:1px}
+.kitchen-notes{background:rgba(255,200,0,0.07);border:1px solid rgba(255,200,0,0.2);border-radius:8px;padding:0.5rem 0.8rem;font-size:0.75rem;color:rgba(255,200,0,0.7);margin-bottom:0.9rem}
+.kitchen-ready-btn{width:100%;background:rgba(45,122,94,0.15);border:1.5px solid rgba(45,122,94,0.4);color:var(--green-light);padding:0.75rem;border-radius:50px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;transition:all 0.3s;letter-spacing:1px}
+.kitchen-ready-btn:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.kitchen-done-btn{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.3);padding:0.75rem;border-radius:50px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;transition:all 0.3s;letter-spacing:1px}
+.kitchen-done-btn:hover{background:rgba(255,68,68,0.1);color:#FF4444;border-color:rgba(255,68,68,0.3)}
+.kitchen-empty{text-align:center;padding:5rem 2rem;color:rgba(255,255,255,0.15)}
+.kitchen-empty-icon{font-size:4rem;margin-bottom:1rem}
+.kitchen-empty-txt{font-family:'Bebas Neue',cursive;font-size:1.5rem;letter-spacing:3px}
+.kitchen-sound-btn{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--card-bg);border:1.5px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.5);width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all 0.3s;z-index:100}
+.kitchen-sound-btn.on{border-color:var(--green);color:var(--green-light)}
+.kitchen-new-badge{position:absolute;top:-8px;right:-8px;background:var(--orange);color:#fff;border-radius:50px;padding:0.2rem 0.6rem;font-size:0.65rem;font-weight:900;letter-spacing:1px;animation:pulse 1s infinite}
+
+/* QR Tables Generator in Admin */
+.qr-tables-section{background:var(--card-bg2);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:1.5rem;margin-bottom:2rem}
+.qr-table-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-top:1.2rem}
+.qr-table-card{background:var(--card-bg);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:1rem;text-align:center;cursor:pointer;transition:all 0.3s}
+.qr-table-card:hover{border-color:rgba(232,67,26,0.3);transform:translateY(-3px)}
+.qr-table-num{font-family:'Bebas Neue',cursive;font-size:1.8rem;color:var(--orange);letter-spacing:2px}
+.qr-table-label{font-size:0.72rem;color:rgba(255,255,255,0.35);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.7rem}
+.qr-mini-code{width:80px;height:80px;margin:0 auto;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+
+/* ===== THERMAL PRINT RECEIPT ===== */
+.print-btn{width:100%;background:linear-gradient(135deg,#1a6b44,#2D7A5E);color:#fff;border:none;padding:1rem;border-radius:50px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;margin-top:0.8rem;transition:all 0.3s;letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:0.5rem}
+.print-btn:hover{background:linear-gradient(135deg,#2D7A5E,#3DA07A);transform:translateY(-2px);box-shadow:0 8px 24px rgba(45,122,94,0.35)}
+
+@media print{
+  /* Hide everything */
+  body > *{display:none!important}
+  #thermal-receipt{display:block!important;position:fixed;top:0;left:0;width:100%;margin:0;padding:0;background:#fff}
+}
+
+#thermal-receipt{
+  display:none;
+  width:80mm;
+  max-width:80mm;
+  font-family:'Courier New',Courier,monospace;
+  font-size:13px;
+  color:#000;
+  background:#fff;
+  padding:4mm 3mm;
+  line-height:1.4;
+}
+#thermal-receipt .r-center{text-align:center}
+#thermal-receipt .r-logo{font-size:18px;font-weight:900;letter-spacing:3px;margin-bottom:2px}
+#thermal-receipt .r-sub{font-size:11px;margin-bottom:1px}
+#thermal-receipt .r-divider{border:none;border-top:1px dashed #000;margin:4px 0}
+#thermal-receipt .r-divider-solid{border:none;border-top:2px solid #000;margin:4px 0}
+#thermal-receipt .r-order-id{font-size:22px;font-weight:900;letter-spacing:2px;margin:4px 0}
+#thermal-receipt .r-table{font-size:16px;font-weight:700;margin:2px 0}
+#thermal-receipt .r-row{display:flex;justify-content:space-between;font-size:13px;margin:2px 0}
+#thermal-receipt .r-row-bold{display:flex;justify-content:space-between;font-size:15px;font-weight:900;margin:3px 0}
+#thermal-receipt .r-item-name{flex:1}
+#thermal-receipt .r-item-price{text-align:right;white-space:nowrap;margin-left:4px}
+#thermal-receipt .r-total-label{font-size:14px;font-weight:900;letter-spacing:1px}
+#thermal-receipt .r-total-val{font-size:18px;font-weight:900}
+#thermal-receipt .r-footer{font-size:11px;text-align:center;margin-top:6px;line-height:1.6}
+#thermal-receipt .r-status{font-size:12px;font-weight:700;text-align:center;border:1px solid #000;padding:2px 6px;display:inline-block;margin:3px auto;letter-spacing:1px}
+#drinks-upsell-modal{position:fixed;inset:0;z-index:5500;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity 0.3s}
+#drinks-upsell-modal.open{opacity:1;pointer-events:all}
+#drinks-upsell-modal .dum-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.92);backdrop-filter:blur(10px)}
+#drinks-upsell-modal .dum-box{background:var(--card-bg);border:1px solid rgba(232,67,26,0.25);border-radius:22px;padding:2rem;width:100%;max-width:480px;position:relative;z-index:1;transform:scale(0.92);transition:transform 0.3s;max-height:90vh;overflow-y:auto}
+#drinks-upsell-modal.open .dum-box{transform:scale(1)}
+#drinks-upsell-modal .dum-title{font-family:'Bebas Neue',cursive;font-size:1.8rem;letter-spacing:3px;color:var(--orange);margin-bottom:0.3rem}
+#drinks-upsell-modal .dum-sub{color:rgba(255,255,255,0.45);font-size:0.83rem;margin-bottom:1.5rem;line-height:1.7}
+#drinks-upsell-modal .dum-sub .dum-sub-fr{display:block;font-family:'Montserrat',sans-serif;direction:ltr}
+#drinks-upsell-modal .dum-sub .dum-sub-ar{display:block;font-family:'Noto Sans Arabic',sans-serif;direction:rtl;font-size:0.78rem;margin-top:0.3rem;color:rgba(255,255,255,0.3)}
+#drinks-upsell-modal .dum-drinks-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:1.4rem}
+#drinks-upsell-modal .dum-check-label{display:flex;align-items:center;gap:0.7rem;background:rgba(255,255,255,0.035);border:1.5px solid rgba(255,255,255,0.07);border-radius:11px;padding:0.7rem 0.9rem;cursor:pointer;transition:all 0.2s;font-size:0.83rem;font-weight:600;user-select:none}
+#drinks-upsell-modal .dum-check-label:hover{border-color:rgba(232,67,26,0.35);background:rgba(232,67,26,0.07)}
+#drinks-upsell-modal .dum-check-label input[type=checkbox]{accent-color:var(--orange);width:16px;height:16px;flex-shrink:0;cursor:pointer}
+#drinks-upsell-modal .dum-check-label.checked{border-color:rgba(232,67,26,0.55);background:rgba(232,67,26,0.1)}
+#drinks-upsell-modal .dum-drink-name{flex:1;font-family:'Noto Sans Arabic',sans-serif}
+#drinks-upsell-modal .dum-price{margin-left:auto;font-family:'Bebas Neue',cursive;font-size:1rem;color:var(--orange);letter-spacing:1px;flex-shrink:0}
+#drinks-upsell-modal .dum-btn-add{width:100%;background:var(--orange);color:#fff;border:none;padding:1rem;border-radius:50px;font-family:'Noto Sans Arabic','Montserrat',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;letter-spacing:1px;transition:all 0.3s;margin-bottom:0.65rem;direction:rtl}
+#drinks-upsell-modal .dum-btn-add:hover{background:var(--orange-dark)}
+#drinks-upsell-modal .dum-btn-skip{width:100%;background:transparent;color:rgba(255,255,255,0.45);border:1.5px solid rgba(255,255,255,0.12);padding:0.85rem;border-radius:50px;font-family:'Noto Sans Arabic','Montserrat',sans-serif;font-weight:700;font-size:0.88rem;cursor:pointer;letter-spacing:1px;transition:all 0.3s;direction:rtl}
+#drinks-upsell-modal .dum-btn-skip:hover{border-color:rgba(255,255,255,0.35);color:#fff}
+#drinks-upsell-modal .dum-close{position:absolute;top:1.2rem;right:1.2rem;background:rgba(255,255,255,0.07);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.3s}
+#drinks-upsell-modal .dum-close:hover{background:var(--orange)}
+@media(max-width:480px){#drinks-upsell-modal .dum-drinks-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home');return false">
+    <div class="nav-logo-img" id="nav-logo-img">
+      <img src="tacos2lion.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%" alt="Logo" onerror="this.style.display='none'">
+    </div>
+    <div class="nav-logo-text">TACOS 2 LYON<small>CHEZ MIMOZA</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home');return false" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+    <li><a href="#menu-section" data-fr="Menu" data-ar="القائمة">Menu</a></li>
+    <li><a href="#branches-section" data-fr="Nos Branches" data-ar="الفروع">Nos Branches</a></li>
+  </ul>
+  <div class="nav-right" style="position:relative">
+    <button class="nav-cart-btn" onclick="toggleCart()" title="Panier">
+      🛒
+      <span class="nav-cart-badge" id="cart-count">0</span>
+    </button>
+    <button class="nav-menu-btn" id="nav-menu-toggle" onclick="toggleNavDropdown()">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="dropdown-menu" id="nav-dropdown">
+      <a class="dropdown-item" onclick="showPage('home');toggleNavDropdown()" data-fr="🏠 Accueil" data-ar="🏠 الرئيسية">🏠 Accueil</a>
+      <a class="dropdown-item" href="#menu-section" onclick="toggleNavDropdown()" data-fr="🌮 Menu" data-ar="🌮 القائمة">🌮 Menu</a>
+      <a class="dropdown-item" href="#branches-section" onclick="toggleNavDropdown()" data-fr="📍 Nos Branches" data-ar="📍 فروعنا">📍 Nos Branches</a>
+      <a class="dropdown-item" href="https://www.instagram.com/tacos_2_lyon?igsh=dzBweDMxdG96NWZ4" target="_blank">📸 Instagram</a>
+      <div class="dropdown-divider"></div>
+      <a class="dropdown-item" onclick="goToAdmin();toggleNavDropdown()" style="color:rgba(255,255,255,0.35);font-size:0.75rem">🔐 Admin</a>
+    </div>
+  </div>
+</nav>
+
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-logo">
+        <img src="tacos2lion.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%" alt="Logo" onerror="this.style.display='none';document.getElementById('hero-logo-placeholder').style.display='block'">
+        <div id="hero-logo-placeholder" class="hero-logo-placeholder" style="display:none">🌮<br>T2L</div>
+      </div>
+      <div class="hero-badge" data-fr="🌮 Setif · Algérie" data-ar="🌮 سطيف · الجزائر">🌮 Setif · Algérie</div>
+      <h1 class="hero-title">TACOS <span class="accent">2</span> LYON</h1>
+      <p class="hero-sub">— Chez Mimoza —</p>
+      <p class="hero-tagline" data-fr="Fast food · Le meilleur en Algérie" data-ar="باباهم في طاكوس · البنة تتكلم">Fast food · Le meilleur en Algérie</p>
+      <div class="hero-cta">
+        <a href="#menu-section" class="btn-primary" data-fr="🌮 Commander maintenant" data-ar="🌮 اطلب الآن">🌮 Commander maintenant</a>
+        <a href="#branches-section" class="btn-secondary" data-fr="📍 Nos Branches" data-ar="📍 فروعنا">📍 Nos Branches</a>
+      </div>
+    </div>
+    <div class="hero-scroll"><span>SCROLL</span><span>↓</span></div>
+  </section>
+
+  <section class="section" id="menu-section">
+    <div class="section-header">
+      <div class="section-tag" data-fr="Notre Carte" data-ar="قائمتنا">Notre Carte</div>
+      <h2 class="section-title" data-fr='LE <span>MENU</span>' data-ar='<span>القائمة</span>'>LE <span>MENU</span></h2>
+      <p class="section-desc" data-fr="Fast food · Le meilleur en Algérie 🔥" data-ar="مأكولات سريعة · الألذّ في الجزائر 🔥">Fast food · Le meilleur en Algérie 🔥</p>
+    </div>
+    <div class="menu-filters">
+      <button class="filter-btn active" onclick="filterMenu('tous',this)" data-fr="🍽 Tous" data-ar="🍽 الكل">🍽 Tous</button>
+      <button class="filter-btn" onclick="filterMenu('pizza',this)" data-fr="🍕 Pizza" data-ar="🍕 بيتزا">🍕 Pizza</button>
+      <button class="filter-btn" onclick="filterMenu('tacos',this)" data-fr="🌮 Tacos" data-ar="🌮 تاكوس">🌮 Tacos</button>
+      <button class="filter-btn" onclick="filterMenu('burger',this)" data-fr="🍔 Burger" data-ar="🍔 برغر">🍔 Burger</button>
+      <button class="filter-btn" onclick="filterMenu('zinger',this)" data-fr="🍗 Zinger" data-ar="🍗 زينجر">🍗 Zinger</button>
+      <button class="filter-btn" onclick="filterMenu('pida',this)" data-fr="🫓 Pida" data-ar="🫓 بيدا">🫓 Pida</button>
+      <button class="filter-btn" onclick="filterMenu('calzone',this)" data-fr="🥙 Calzone" data-ar="🥙 كالزون">🥙 Calzone</button>
+      <button class="filter-btn" onclick="filterMenu('poutine',this)" data-fr="🍟 Poutine" data-ar="🍟 بوتين">🍟 Poutine</button>
+      <button class="filter-btn" onclick="filterMenu('frites',this)" data-fr="🍟 Frites" data-ar="🍟 فريت">🍟 Frites</button>
+      <button class="filter-btn" onclick="filterMenu('nachos',this)" data-fr="🧀 Nachos" data-ar="🧀 ناتشوز">🧀 Nachos</button>
+      <button class="filter-btn" onclick="filterMenu('salades',this)" data-fr="🥗 Salades" data-ar="🥗 سلطات">🥗 Salades</button>
+      <button class="filter-btn" onclick="filterMenu('plats',this)" data-fr="🍽 Plats" data-ar="🍽 أطباق">🍽 Plats</button>
+      <button class="filter-btn" onclick="filterMenu('drinks',this)" data-fr="🥤 Boissons" data-ar="🥤 مشروبات">🥤 Boissons</button>
+    </div>
+    <div class="menu-grid" id="menu-grid"></div>
+  </section>
+
+  <section class="section branches-section" id="branches-section">
+    <div class="section-header">
+      <div class="section-tag" data-fr="Retrouvez-nous" data-ar="أين نحن">Retrouvez-nous</div>
+      <h2 class="section-title" data-fr='NOS <span>BRANCHES</span>' data-ar='<span>فروعنا</span>'>NOS <span>BRANCHES</span></h2>
+      <p class="section-desc" data-fr="Plusieurs points de vente à votre service." data-ar="عدة نقاط بيع في خدمتكم.">Plusieurs points de vente à votre service.</p>
+    </div>
+    <div class="branches-grid">
+      <div class="branch-card">
+        <div class="branch-icon">🏬</div>
+        <div class="branch-name">DALLAS</div>
+        <div class="branch-phone"><a href="tel:0658414258">0658 41 42 58</a></div>
+        <div style="color:rgba(255,255,255,0.28);font-size:0.75rem">Setif</div>
+      </div>
+      <div class="branch-card">
+        <div class="branch-icon">🏬</div>
+        <div class="branch-name">BOUAROUA</div>
+        <div class="branch-phone"><a href="tel:0782104063">0782 10 40 63</a></div>
+        <div style="color:rgba(255,255,255,0.28);font-size:0.75rem">Setif</div>
+      </div>
+      <div class="branch-card">
+        <div class="branch-icon">🏬</div>
+        <div class="branch-name">SKIKDA</div>
+        <div class="branch-phone"><a href="tel:0655360497">0655 36 04 97</a></div>
+        <div style="color:rgba(255,255,255,0.28);font-size:0.75rem">Skikda</div>
+      </div>
+      <div class="branch-card">
+        <div class="branch-icon">🏬</div>
+        <div class="branch-name">BORDJ</div>
+        <div class="branch-phone"><a href="tel:0557473298">0557 47 32 98</a></div>
+        <div style="color:rgba(255,255,255,0.28);font-size:0.75rem">Bordj Bou Arreridj</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">TACOS 2 LYON</div>
+    <div class="footer-sub">Chez Mimoza</div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/tacos_2_lyon?igsh=dzBweDMxdG96NWZ4" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @tacos_2_lyon
+      </a>
+    </div>
+    <div style="color:rgba(255,255,255,0.28);font-size:0.8rem;margin-bottom:0.5rem">
+      <a href="https://blinq.me/zyNgN0jcYY1i?bs=db" target="_blank" style="color:var(--orange);text-decoration:none;font-weight:600">🔗 Lien Bio</a>
+      &nbsp;·&nbsp;
+      <span>📍 Sétif, Algérie</span>
+    </div>
+    <p class="footer-copy">© 2025 Tacos 2 Lyon — Chez Mimoza. Tous droits réservés.</p>
+  </footer>
+</div>
+
+<div id="page-admin" class="page">
+  <div class="admin-panel">
+    <div id="admin-login-view">
+      <div class="admin-login">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🔐</div>
+        <h2 style="font-family:'Bebas Neue',cursive;font-size:1.8rem;letter-spacing:3px;margin-bottom:0.4rem">ADMIN PANEL</h2>
+        <p style="color:rgba(255,255,255,0.35);font-size:0.83rem;margin-bottom:1.8rem">Accès réservé — Chez Mimoza</p>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="admin-email" placeholder="admin@tacos2lyon.com" onkeydown="if(event.key==='Enter')adminLogin()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mot de passe</label>
+          <input type="password" class="form-input" id="admin-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')adminLogin()">
+        </div>
+        <button class="btn-primary" onclick="adminLogin()" style="width:100%;margin-top:0.5rem">Connexion</button>
+      </div>
+    </div>
+
+    <div id="admin-dashboard-view" style="display:none">
+      <div class="admin-header">
+        <div>
+          <div class="admin-header-title">TABLEAU DE <span>BORD</span></div>
+          <p style="color:rgba(255,255,255,0.28);font-size:0.82rem">Bienvenue, Mimoza 👋</p>
+        </div>
+        <div class="admin-actions">
+          <button class="refresh-btn" onclick="renderAdminOrders()">↻ Actualiser</button>
+          <button class="logout-btn" onclick="adminLogout()">Déconnexion</button>
+          <button class="refresh-btn" onclick="showPage('home')" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.5)">← Site</button>
+        </div>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('orders',this)">📦 Commandes</button>
+        <button class="admin-tab" onclick="switchAdminTab('products',this)">🍽 Produits</button>
+        <button class="admin-tab" onclick="switchAdminTab('tables',this)">📱 QR Tables</button>
+        <button class="admin-tab" onclick="switchAdminTab('caisse',this)">📷 Caisse</button>
+        <button class="admin-tab" id="cuisine-tab-btn" onclick="switchAdminTab('kitchen-admin',this);startKitchenListen()">🍳 Cuisine <span id="cuisine-notif-badge" style="display:none;background:#FF4444;color:#fff;border-radius:50%;width:18px;height:18px;font-size:0.65rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-left:4px;animation:pulse 1s infinite">0</span></button>
+      </div>
+
+      <div class="admin-tab-content active" id="tab-orders">
+        <div class="orders-section-title"><span class="dot"></span> COMMANDES EN COURS</div>
+        <div id="orders-list"></div>
+      </div>
+
+      <div class="admin-tab-content" id="tab-products">
+        <div class="product-form" id="product-form-box">
+          <div class="product-form-title" id="product-form-title">➕ AJOUTER UN PRODUIT</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Nom du produit</label>
+              <input type="text" class="form-input" id="pf-name" placeholder="Ex: TACOS CLASSIC">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Prix (DA)</label>
+              <input type="number" class="form-input" id="pf-price" placeholder="0.00" step="0.01" min="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Catégorie</label>
+              <select class="form-input" id="pf-cat">
+                <option value="pizza">🍕 Pizza</option>
+                <option value="tacos">🌮 Tacos</option>
+                <option value="burger">🍔 Burger</option>
+                <option value="zinger">🍗 Zinger</option>
+                <option value="pida">🫓 Pida</option>
+                <option value="calzone">🥙 Calzone</option>
+                <option value="poutine">🍟 Poutine</option>
+                <option value="frites">🍟 Frites</option>
+                <option value="nachos">🧀 Nachos</option>
+                <option value="salades">🥗 Salades</option>
+                <option value="plats">🍽 Plats</option>
+                <option value="drinks">🥤 Boissons</option>
+                <option value="extras">➕ Extras</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Emoji</label>
+              <input type="text" class="form-input" id="pf-emoji" placeholder="🌮" maxlength="4">
+            </div>
+            <div class="form-group form-full">
+              <label class="form-label">Description</label>
+              <input type="text" class="form-input" id="pf-desc" placeholder="Ingrédients, sauce, accompagnements...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Badge (optionnel)</label>
+              <input type="text" class="form-input" id="pf-badge" placeholder="Ex: Best-seller, Nouveau, XL">
+            </div>
+            <div class="form-group form-full">
+              <label class="form-label">Image du produit (optionnel)</label>
+              <div style="display:flex;gap:0.8rem;align-items:center;flex-wrap:wrap">
+                <label style="background:rgba(232,67,26,0.1);border:1.5px dashed rgba(232,67,26,0.4);color:var(--orange);padding:0.65rem 1.2rem;border-radius:10px;cursor:pointer;font-size:0.78rem;font-weight:700;letter-spacing:1px;transition:all 0.2s;display:inline-block" onmouseover="this.style.background='rgba(232,67,26,0.2)'" onmouseout="this.style.background='rgba(232,67,26,0.1)'">
+                  📷 Choisir une image
+                  <input type="file" id="pf-image" accept="image/*" style="display:none" onchange="handleProductImage(this)">
+                </label>
+                <div id="pf-image-preview" style="display:none;width:54px;height:54px;border-radius:10px;overflow:hidden;border:2px solid rgba(232,67,26,0.35);flex-shrink:0">
+                  <img id="pf-image-preview-img" src="" style="width:100%;height:100%;object-fit:cover">
+                </div>
+                <button type="button" id="pf-image-remove" style="display:none;background:rgba(255,68,68,0.09);border:1px solid rgba(255,68,68,0.25);color:#FF4444;padding:0.4rem 0.8rem;border-radius:8px;font-size:0.72rem;font-weight:600;cursor:pointer" onclick="removeProductImage()">✕ Supprimer</button>
+                <span id="pf-image-status" style="color:rgba(255,255,255,0.28);font-size:0.73rem"></span>
+              </div>
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-end;gap:0.7rem">
+              <button class="btn-primary" onclick="saveProduct()" id="pf-save-btn" style="flex:1">✅ Enregistrer</button>
+              <button class="logout-btn" onclick="cancelEditProduct()" id="pf-cancel-btn" style="display:none">Annuler</button>
+            </div>
+          </div>
+        </div>
+        <div id="admin-product-list" class="product-list"></div>
+      </div>
+
+      
+      <div class="admin-tab-content" id="tab-tables">
+        <div class="qr-tables-section">
+          <div class="product-form-title">📱 QR CODES DES TABLES</div>
+          <p style="color:rgba(255,255,255,0.35);font-size:0.82rem;margin-bottom:1.2rem">Cliquez sur une table pour afficher son QR à imprimer</p>
+          <div class="qr-table-grid" id="qr-table-grid"></div>
+        </div>
+      </div>
+
+      
+      <div class="admin-tab-content" id="tab-caisse">
+        <div class="qr-tables-section">
+          <div class="product-form-title">📷 SCANNER QR CLIENT</div>
+          <p style="color:rgba(255,255,255,0.35);font-size:0.82rem;margin-bottom:1.5rem">Scannez le QR code du client pour confirmer et envoyer en cuisine</p>
+          <div class="cashier-container" style="max-width:600px;margin:0 auto">
+            <div id="cashier-scanner-box" class="scanner-box">
+              <div id="cashier-scan-placeholder" style="padding:1.5rem 0">
+                <div style="font-size:3rem;margin-bottom:0.8rem">📷</div>
+                <p style="color:rgba(255,255,255,0.3);font-size:0.88rem;margin-bottom:1.5rem">Appuyez pour scanner le QR de la commande</p>
+                <button class="scanner-btn" onclick="startCashierScan()">📷 Scanner QR</button>
+              </div>
+              <div class="scanner-preview">
+                <div id="cashier-qr-reader" style="display:none"></div>
+              </div>
+              <button id="cashier-stop-btn" style="display:none;margin-top:1rem;background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.45);border:1px solid rgba(255,255,255,0.1);padding:0.6rem 1.5rem;border-radius:50px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:0.82rem" onclick="stopCashierScan()">⏹ Arrêter</button>
+            </div>
+            <div id="cashier-result" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="admin-tab-content" id="tab-kitchen-admin">
+        <div style="margin-bottom:1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+          <div class="product-form-title" style="margin-bottom:0">🍳 CUISINE — COMMANDES EN TEMPS RÉEL</div>
+          <span id="kitchen-admin-pending-count" style="background:var(--orange);color:#fff;border-radius:50px;padding:0.2rem 0.9rem;font-size:0.78rem;font-weight:700">0</span>
+        </div>
+        <div class="kitchen-grid" id="kitchen-grid-admin">
+          <div class="kitchen-empty">
+            <div class="kitchen-empty-icon">🍽</div>
+            <div class="kitchen-empty-txt">EN ATTENTE</div>
+            <p style="color:rgba(255,255,255,0.2);font-size:0.8rem;margin-top:0.5rem">Les commandes confirmées apparaîtront ici</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="drinks-upsell-modal">
+  <div class="dum-overlay"></div>
+  <div class="dum-box">
+    <button class="dum-close" onclick="closeDrinksUpsell()">✕</button>
+    <div class="dum-title">🥤 Avant de confirmer...</div>
+    <div class="dum-sub">
+      <span class="dum-sub-fr">Souhaitez-vous ajouter une boisson à votre commande ?</span>
+      <span class="dum-sub-ar">هل تريد إضافة مشروب لطلبك؟</span>
+    </div>
+    <div class="dum-drinks-grid" id="dum-drinks-grid"></div>
+    <button class="dum-btn-add" onclick="confirmWithDrinks()">✅ Ajouter et confirmer · إضافة وتأكيد</button>
+    <button class="dum-btn-skip" onclick="skipDrinksAndConfirm()">Ignorer et confirmer · تخطي وتأكيد ←</button>
+  </div>
+</div>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <div class="cart-title">🛒 <span data-fr="PANIER" data-ar="السلة">PANIER</span></div>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-container"></div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-row"><span data-fr="Sous-total" data-ar="المجموع">Sous-total</span><span id="cart-subtotal">0 DA</span></div>
+    <div class="cart-row"><span data-fr="Livraison" data-ar="التوصيل">Livraison</span><span data-fr="Gratuite" data-ar="مجانية">Gratuite</span></div>
+    <div class="cart-total-row"><span>TOTAL</span><span id="cart-total">0 DA</span></div>
+    <button class="checkout-btn" onclick="openCheckout()" data-fr="Passer la commande →" data-ar="تأكيد الطلب →">Passer la commande →</button>
+  </div>
+</div>
+
+<div class="modal" id="checkout-modal">
+  <div class="modal-overlay" onclick="closeCheckout()"></div>
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeCheckout()">✕</button>
+    <div id="checkout-form-view">
+      <div class="modal-title" data-fr="COMMANDE" data-ar="الطلب">COMMANDE</div>
+      <div class="modal-sub" id="checkout-modal-sub" data-fr="Résumé de votre commande" data-ar="ملخص طلبك">Résumé de votre commande</div>
+
+      
+      <div id="checkout-table-banner" style="display:none;background:linear-gradient(135deg,rgba(232,67,26,0.15),rgba(45,122,94,0.08));border:1px solid rgba(232,67,26,0.35);border-radius:12px;padding:0.9rem 1.1rem;margin-bottom:1.2rem;align-items:center;gap:0.8rem">
+        <span style="font-size:1.6rem">🪑</span>
+        <div>
+          <div style="font-family:'Bebas Neue',cursive;font-size:1rem;letter-spacing:2px;color:var(--orange)" id="checkout-table-label">TABLE —</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.4)">Commande sur place · Pas de livraison</div>
+        </div>
+      </div>
+
+      <div class="order-summary-mini" id="checkout-summary"></div>
+
+      <input type="hidden" id="client-name" value="Client">
+      <input type="hidden" id="client-phone" value="—">
+      <input type="hidden" id="client-branch" value="">
+      <input type="hidden" id="client-address" value="Sur place">
+      <input type="hidden" id="client-notes" value="">
+
+      <button class="btn-primary" style="width:100%;margin-top:1rem;padding:1.1rem;font-size:1rem" onclick="openDrinksUpsell()" data-fr="✅ Confirmer la commande" data-ar="✅ تأكيد الطلب">✅ Confirmer la commande</button>
+    </div>
+    <div id="checkout-success-view" style="display:none">
+      <div class="success-box">
+        <span class="success-icon">🎉</span>
+        <div class="success-title" data-fr="COMMANDE CONFIRMÉE !" data-ar="تم تأكيد الطلب !">COMMANDE CONFIRMÉE !</div>
+        <div class="success-order-id" id="success-order-id">#CMD-0000</div>
+        <button class="btn-primary" style="margin-top:1.2rem;width:100%;padding:1rem;font-size:1rem" onclick="showOrderQR()">📱 Afficher le QR de commande</button>
+        <button class="btn-secondary" style="margin-top:0.7rem;width:100%" onclick="closeCheckout()" data-fr="Retour au menu" data-ar="العودة للقائمة">Retour au menu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lang-toggle">
+  <button class="lang-btn active" id="lang-fr" onclick="setLang('fr')">FR</button>
+  <button class="lang-btn" id="lang-ar" onclick="setLang('ar')">ع</button>
+</div>
+
+<div class="table-banner" id="table-banner" style="display:none">
+  <div class="table-banner-icon">🪑</div>
+  <div class="table-banner-text">
+    <div class="table-banner-title">TABLE</div>
+    <div class="table-banner-sub">Commandez directement depuis votre place</div>
+  </div>
+  <div class="table-banner-num" id="table-banner-num">—</div>
+</div>
+
+<div class="qr-modal" id="qr-modal">
+  <div class="qr-modal-overlay"></div>
+  <div class="qr-modal-box">
+    <div class="qr-modal-title">🎉 COMMANDE!</div>
+    <div class="qr-modal-sub">Montrez ce QR au caissier pour confirmer</div>
+    <div class="qr-code-wrapper">
+      <div id="order-qr-code"></div>
+    </div>
+    <div class="qr-order-info" id="qr-order-info"></div>
+    <div class="qr-hint">📱 Scannez à la caisse · Le caissier voit vos détails</div>
+    <button class="btn-primary" style="width:100%;margin-top:1rem" onclick="closeQrModal()">✓ Compris</button>
+  </div>
+</div>
+
+<div id="page-cashier" class="page">
+  <div class="cashier-page">
+    <div class="cashier-container">
+      <div class="cashier-header">
+        <div class="cashier-title">📷 CAISSE</div>
+        <div class="cashier-sub">Scannez le QR du client pour confirmer la commande</div>
+      </div>
+      <div class="scanner-box" id="cashier-scanner-box">
+        <div id="cashier-qr-reader" class="scanner-preview" style="display:none"></div>
+        <div id="cashier-scan-placeholder" style="padding:1.5rem 0">
+          <div style="font-size:3rem;margin-bottom:1rem">📷</div>
+          <p style="color:rgba(255,255,255,0.35);font-size:0.85rem;margin-bottom:1.5rem">Appuyez pour scanner le QR client</p>
+          <button class="scanner-btn" id="cashier-start-btn" onclick="startCashierScan()">▶ Scanner QR</button>
+        </div>
+        <button class="scanner-btn stop" id="cashier-stop-btn" style="display:none;margin-top:1rem" onclick="stopCashierScan()">■ Arrêter</button>
+      </div>
+      <div id="cashier-result" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-kitchen" class="page">
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:1000;padding:0.7rem 1.5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,0.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(232,67,26,0.2)">
+    <div style="font-family:'Bebas Neue',cursive;font-size:1.3rem;letter-spacing:3px;color:var(--orange)">🍳 CUISINE</div>
+    <div style="display:flex;gap:0.7rem;align-items:center">
+      <span id="kitchen-pending-count" style="background:var(--orange);color:#fff;border-radius:50px;padding:0.2rem 0.8rem;font-size:0.78rem;font-weight:700">0</span>
+      <button class="logout-btn" onclick="showPage('home')" style="font-size:0.75rem">← Retour</button>
+    </div>
+  </nav>
+  <div class="kitchen-page">
+    <div class="kitchen-header">
+      <div class="kitchen-title">CUISINE</div>
+      <div class="kitchen-subtitle">Commandes en temps réel</div>
+    </div>
+    <div class="kitchen-grid" id="kitchen-grid">
+      <div class="kitchen-empty">
+        <div class="kitchen-empty-icon">🍽</div>
+        <div class="kitchen-empty-txt">EN ATTENTE</div>
+        <p style="color:rgba(255,255,255,0.2);font-size:0.8rem;margin-top:0.5rem">Les commandes apparaîtront ici</p>
+      </div>
+    </div>
+  </div>
+  <button class="kitchen-sound-btn on" id="kitchen-sound-btn" onclick="toggleKitchenSound()" title="Son">🔔</button>
+</div>
+
+<div id="thermal-receipt">
+  <div class="r-center">
+    <div class="r-logo">TACOS 2 LYON</div>
+    <div class="r-sub">Chez Mimoza</div>
+    <div class="r-sub" id="r-branch"></div>
+  </div>
+  <hr class="r-divider-solid">
+  <div class="r-center">
+    <div class="r-order-id" id="r-order-id">#CMD-000000</div>
+    <div class="r-table" id="r-table-line"></div>
+    <div style="font-size:11px" id="r-datetime"></div>
+  </div>
+  <hr class="r-divider">
+  <div id="r-customer-info"></div>
+  <hr class="r-divider">
+  <div id="r-items-list"></div>
+  <hr class="r-divider-solid">
+  <div class="r-row-bold">
+    <span class="r-total-label">TOTAL</span>
+    <span class="r-total-val" id="r-total"></span>
+  </div>
+  <hr class="r-divider">
+  <div class="r-center">
+    <div class="r-status">✓ CONFIRMÉ PAR CAISSE</div>
+    <div class="r-footer">
+      Merci pour votre commande!<br>
+      شكراً على طلبك 🌮<br>
+      <span id="r-footer-table"></span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <span id="toast-icon">✅</span>
+  <span class="toast-msg" id="toast-msg">OK</span>
+</div>
+
+<script type="module">
+import{initializeApp}from'https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js';
+import{getFirestore,collection,addDoc,getDocs,deleteDoc,doc,updateDoc,query,orderBy,onSnapshot}from'https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js';
+import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from'https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js';
+
+const firebaseConfig={
+  apiKey:"AIzaSyAsSlChq9XOdW9JNljORP1iL1Rad-MVdj4",
+  authDomain:"tacos2lion.firebaseapp.com",
+  projectId:"tacos2lion",
+  storageBucket:"tacos2lion.firebasestorage.app",
+  messagingSenderId:"11214384195",
+  appId:"1:11214384195:web:f6c72e62cd5fdcfc6ef8f6"
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const auth=getAuth(app);
+
+let MENU=[];
+let cart=JSON.parse(localStorage.getItem('t2l_cart')||'[]');
+let orders=JSON.parse(localStorage.getItem('t2l_orders')||'[]');
+let allTimeSales=JSON.parse(localStorage.getItem('t2l_sales')||'[]');
+let currentFilter='tous';
+let currentLang='fr';
+let editingProductId=null;
+let currentProductImageBase64='';
+let isAdminLoggedIn=false;
+
+function checkDailyReset(){
+  const lastReset=localStorage.getItem('t2l_last_reset');
+  const today=new Date().toDateString();
+  if(lastReset!==today){
+    localStorage.setItem('t2l_last_reset',today);
+    const dailyTotal=orders.filter(o=>new Date(o.date).toDateString()===lastReset).reduce((s,o)=>s+o.total,0);
+    if(lastReset&&dailyTotal>0){
+      allTimeSales.push({date:lastReset,total:dailyTotal});
+      localStorage.setItem('t2l_sales',JSON.stringify(allTimeSales));
+    }
+  }
+}
+checkDailyReset();
+setInterval(checkDailyReset,60000);
+
+window.saveCart=function(){localStorage.setItem('t2l_cart',JSON.stringify(cart))};
+window.saveOrders=function(){localStorage.setItem('t2l_orders',JSON.stringify(orders))};
+
+async function loadMenuFromFirestore(){
+  try{
+    const snap=await getDocs(collection(db,'products'));
+    MENU=[];
+    snap.forEach(d=>{MENU.push({id:d.id,...d.data()})});
+    MENU.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+    renderMenu(currentFilter);
+  } catch(e){
+    MENU=[];
+    renderMenu(currentFilter);
+  }
+}
+
+window.showPage=function(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  window.scrollTo(0,0);
+};
+
+window.toggleNavDropdown=function(){
+  document.getElementById('nav-dropdown').classList.toggle('open');
+};
+
+document.addEventListener('click',function(e){
+  const dd=document.getElementById('nav-dropdown');
+  const btn=document.getElementById('nav-menu-toggle');
+  if(dd.classList.contains('open')&&!dd.contains(e.target)&&!btn.contains(e.target)){
+    dd.classList.remove('open');
+  }
+});
+
+window.setLang=function(lang){
+  currentLang=lang;
+  document.getElementById('lang-fr').classList.toggle('active',lang==='fr');
+  document.getElementById('lang-ar').classList.toggle('active',lang==='ar');
+  document.querySelectorAll('[data-fr]').forEach(el=>{
+    const val=el.getAttribute('data-'+lang);
+    if(val){
+      if(el.tagName==='INPUT'||el.tagName==='BUTTON'||el.tagName==='A'){el.textContent=val;}
+      else{el.innerHTML=val;}
+    }
+    el.style.direction=lang==='ar'?'rtl':'ltr';
+    el.style.fontFamily=lang==='ar'?"'Noto Sans Arabic',sans-serif":"inherit";
+  });
+  document.body.style.direction=lang==='ar'?'rtl':'ltr';
+  renderMenu(currentFilter);
+};
+
+window.showAdminLogin=function(){
+  showPage('admin');
+  document.getElementById('admin-login-view').style.display='block';
+  document.getElementById('admin-dashboard-view').style.display='none';
+};
+
+window.goToAdmin=function(){
+  showPage('admin');
+  const user=auth.currentUser;
+  if(user){
+    document.getElementById('admin-login-view').style.display='none';
+    document.getElementById('admin-dashboard-view').style.display='block';
+    renderAdminStats();
+    renderAdminOrders();
+    renderAdminProducts();
+  } else {
+    document.getElementById('admin-login-view').style.display='block';
+    document.getElementById('admin-dashboard-view').style.display='none';
+  }
+};
+
+window.adminLogin=function(){
+  const emailInput=document.getElementById('admin-email');
+  const passInput=document.getElementById('admin-pass');
+  const email=emailInput?emailInput.value.trim():'';
+  const pass=passInput?passInput.value.trim():'';
+  if(!email||!pass){showToast('❌','Email et mot de passe requis','#FF4444');return}
+  showToast('⏳','Connexion...','#666');
+  signInWithEmailAndPassword(auth,email,pass).then(()=>{
+    isAdminLoggedIn=true;
+    document.getElementById('admin-login-view').style.display='none';
+    document.getElementById('admin-dashboard-view').style.display='block';
+    renderAdminStats();
+    renderAdminOrders();
+    renderAdminProducts();
+    showToast('✅','Connexion réussie','#2D7A5E');
+  }).catch(()=>{
+    showToast('❌','Identifiants incorrects','#FF4444');
+  });
+};
+
+window.adminLogout=function(){
+  signOut(auth).then(()=>{
+    isAdminLoggedIn=false;
+    document.getElementById('admin-login-view').style.display='block';
+    document.getElementById('admin-dashboard-view').style.display='none';
+    document.getElementById('admin-pass').value='';
+    document.getElementById('admin-email').value='';
+    showPage('admin');
+  });
+};
+
+onAuthStateChanged(auth,user=>{
+  if(user&&document.getElementById('admin-dashboard-view').style.display==='none'&&document.getElementById('page-admin').classList.contains('active')){
+    isAdminLoggedIn=true;
+    document.getElementById('admin-login-view').style.display='none';
+    document.getElementById('admin-dashboard-view').style.display='block';
+    renderAdminStats();
+    renderAdminOrders();
+    renderAdminProducts();
+  }
+});
+
+window.switchAdminTab=function(tab,btn){
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.admin-tab-content').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+tab).classList.add('active');
+  if(tab==='products')renderAdminProducts();
+  if(tab==='tables')setTimeout(renderTableQRs,100);
+  if(tab==='kitchen-admin')renderKitchenOrdersAdmin();
+};
+
+const MENU_AR={
+  'MARGARITA':{name:'مارغريتا',desc:'صوص طماطم، موزاريلا طازجة'},
+  'VÉGÉTARIENNE':{name:'بيتزا نباتية',desc:'خضار طازجة متنوعة، جبن'},
+  'VIANDE HACHEE':{name:'بيتزا لحم مفروم',desc:'لحم مفروم مشوي، جبن'},
+  'POULET':{name:'بيتزا دجاج',desc:'دجاج مشوي، جبن مذاب'},
+  'POULET FUMÉ':{name:'بيتزا دجاج مدخن',desc:'دجاج مدخن، جبن غرويار'},
+  'LÉGUMES POULET':{name:'بيتزا دجاج وخضار',desc:'دجاج + خضار مشوية'},
+  'LE GOURMAND':{name:'لو غورمان',desc:'برغر كلاسيك بالجبن والصوص'},
+  'LE DOUBLE GOURMAND':{name:'لو دبل غورمان',desc:'برغر دبل باتي'},
+  'LE GRUYÈRE':{name:'برغر غرويار',desc:'برغر بجبن غرويار مذاب'},
+  'LE POULET PARFAIT':{name:'برغر دجاج مثالي',desc:'فيليه دجاج مقرمش'},
+  'LE SMOKÉ':{name:'برغر سموكي',desc:'مع دجاج مدخن وصوص خاص'},
+  'LE MÉLANGE ROYALE':{name:'برغر رويال ميكس',desc:'لحم + دجاج + جبن دبل'},
+  'LE CAMEMBERT':{name:'برغر كاممبير',desc:'مع جبن كاممبير مشوي'},
+  'LE CARNIVORE':{name:'برغر كارنيفور',desc:'للعشاق اللحوم — بورسيون ضخم'},
+  'ZINGER POULET':{name:'زينجر دجاج',desc:'فيليه دجاج مقرمش بالزينجر'},
+  'ZINGER VIANDE':{name:'زينجر لحم',desc:'زينجر باللحم المفروم'},
+  'ZINGER MEXICAN':{name:'زينجر مكسيكان',desc:'حار مكسيكي مع جالابينو'},
+  'ZINGER CAMEMBERT':{name:'زينجر كاممبير',desc:'مع جبن كاممبير'},
+  'ZINGER MIXTE':{name:'زينجر ميكس',desc:'دجاج + لحم معاً'},
+  'ZINGER FUMÉ':{name:'زينجر مدخن',desc:'دجاج مدخن وصوص خاص'},
+  'ZINGER GRUYÈRE':{name:'زينجر غرويار',desc:'مع جبن غرويار مذاب'},
+  'TACOS SIMPLE':{name:'تاكوس سيمبل',desc:'دجاج أو لحم، جبن، صوص البيت'},
+  'TACOS CHEESY':{name:'تاكوس شيزي',desc:'تاكوس بجبن مضاعف'},
+  'TACOS CAMEMBERT':{name:'تاكوس كاممبير',desc:'مع جبن كاممبير مشوي'},
+  'TACOS FUMÉ':{name:'تاكوس مدخن',desc:'دجاج مدخن + جبن'},
+  'TACOS GRUYÈRE':{name:'تاكوس غرويار',desc:'جبن غرويار مذاب'},
+  'TACOS 3 FROMAGES':{name:'تاكوس ثلاثة جبن',desc:'مزيج 3 أنواع جبن'},
+  'TACOS LA TOUTE':{name:'تاكوس لا توت',desc:'التاكوس الملكي — كل شيء'},
+  'POUTINE POULET':{name:'بوتين دجاج',desc:'فريت + دجاج + صوص + جبن'},
+  'POUTINE VIANDE':{name:'بوتين لحم',desc:'فريت + لحم + صوص'},
+  'POUTINE MEXICAN':{name:'بوتين مكسيكان',desc:'فريت حار مكسيكي'},
+  'POUTINE CAMEMBERT':{name:'بوتين كاممبير',desc:'فريت + كاممبير مشوي'},
+  'POUTINE MIXTE':{name:'بوتين ميكس',desc:'فريت + دجاج + لحم'},
+  'POUTINE 3 FROMAGES':{name:'بوتين ثلاثة جبن',desc:'فريت + 3 أنواع جبن'},
+  'FRITES':{name:'فريت',desc:'بطاطس مقلية طازجة'},
+  'FRITES ÉPICIÉS':{name:'فريت حار',desc:'بطاطس مقلية متبلة'},
+  'FRITES GRATINÉ / CAMEMBERT':{name:'فريت غراتان كاممبير',desc:'فريت مع جبن مذاب'},
+  'FRITES GRATINÉES FUMÉ':{name:'فريت غراتان مدخن',desc:'فريت مع دجاج مدخن وجبن'},
+  'PIDA POULET':{name:'بيدا دجاج',desc:'بيدا مع دجاج مشوي وجبن'},
+  'PIDA VIANDE':{name:'بيدا لحم',desc:'بيدا مع لحم مفروم'},
+  'PIDA MERGUEZ':{name:'بيدا مرقاز',desc:'بيدا مع مرقاز مشوي'},
+  'PIDA MEXICAN':{name:'بيدا مكسيكان',desc:'بيدا حار بالجالابينو'},
+  'PIDA THON':{name:'بيدا تونة',desc:'بيدا بالتونة والخضار'},
+  'PIDA MIXTE':{name:'بيدا ميكس',desc:'دجاج + لحم معاً'},
+  'PIDA CAMEMBERT':{name:'بيدا كاممبير',desc:'مع جبن كاممبير مشوي'},
+  'PIDA FUMÉE':{name:'بيدا مدخنة',desc:'دجاج مدخن وجبن'},
+  'PIDA 3 FROMAGES':{name:'بيدا ثلاثة جبن',desc:'مزيج 3 أنواع جبن'},
+  'PIDA GRUYÈRE':{name:'بيدا غرويار',desc:'جبن غرويار مذاب'},
+  'CALZONE POULET':{name:'كالزون دجاج',desc:'كالزون مع دجاج وجبن'},
+  'CALZONE VIANDE':{name:'كالزون لحم',desc:'كالزون مع لحم مفروم'},
+  'CALZONE MERGUEZ':{name:'كالزون مرقاز',desc:'كالزون مع مرقاز'},
+  'CALZONE THON':{name:'كالزون تونة',desc:'كالزون بالتونة'},
+  'CALZONE MIXTE':{name:'كالزون ميكس',desc:'دجاج + لحم'},
+  'CALZONE CAMEMBERT':{name:'كالزون كاممبير',desc:'كالزون مع كاممبير'},
+  'CALZONE 3 FROMAGES':{name:'كالزون ثلاثة جبن',desc:'3 أنواع جبن'},
+  'NACHOS POULET':{name:'ناتشوز دجاج',desc:'ناتشوز مع دجاج وصوص'},
+  'SALADE DE THON':{name:'سلطة التونة',desc:'سلطة مع تونة طازجة'},
+  'SALADE CESAR':{name:'سلطة سيزار',desc:'سلطة سيزار كلاسيكية'},
+  'SALADE MAISON':{name:'سلطة البيت',desc:'سلطة خاصة بالمطعم'},
+  'ESCALOPE A LA CREME':{name:'إسكالوب بالكريمة',desc:'دجاج بصوص الكريمة'},
+  'TENDERS':{name:'تيندرز',desc:'تيندرز دجاج مقرمش'},
+  'ESCALOPE HACHE GRILLEE':{name:'إسكالوب لحم مشوي',desc:'لحم مفروم مشوي'},
+  'STECK HACHE A LA CREME':{name:'ستيك لحم بالكريمة',desc:'ستيك لحم بصوص الكريمة'},
+  'FILLET GRILLE':{name:'فيليه مشوي',desc:'فيليه دجاج مشوي'},
+  'FILLET A LA CREME':{name:'فيليه بالكريمة',desc:'فيليه بصوص الكريمة الفاخر'},
+  'GRATIN POULET':{name:'غراتان دجاج',desc:'غراتان بالدجاج والجبن'},
+  'GRATIN VIANDE':{name:'غراتان لحم',desc:'غراتان باللحم المفروم'},
+  'GRATIN MIXTE':{name:'غراتان ميكس',desc:'غراتان دجاج + لحم'},
+  'PASTA BOLOGNAISE':{name:'باستا بولونيز',desc:'معكرونة مع صوص اللحم الإيطالي'},
+  'PASTA POULET A LA CREME':{name:'باستا دجاج بالكريمة',desc:'معكرونة دجاج بالكريمة'},
+  'PASTA FUMÉ':{name:'باستا مدخنة',desc:'معكرونة مع دجاج مدخن'},
+  'TAGLIATELLE POULET':{name:'تالياتيل دجاج',desc:'تالياتيل مع دجاج'},
+  'TAGLIATELLE VIANDE':{name:'تالياتيل لحم',desc:'تالياتيل مع اللحم'},
+  'CANETTE':{name:'علبة مشروب',desc:'علبة 33cl مثلجة'},
+  'BOUTEILLE 33CL':{name:'قارورة 33cl',desc:'مشروب غازي 33cl'},
+  'BOUTEILLE 1L':{name:'قارورة 1 لتر',desc:'مشروب غازي 1 لتر'},
+  'EAU MINERALE 33CL':{name:'ماء معدني 33cl',desc:'ماء معدني بارد'},
+  'EAU MINERALE 1L':{name:'ماء معدني 1 لتر',desc:'ماء معدني 1 لتر'},
+};
+const CAT_AR={pizza:'بيتزا',tacos:'تاكوس',burger:'برغر',zinger:'زينجر',poutine:'بوتين',frites:'فريت',pida:'بيدا',calzone:'كالزون',nachos:'ناتشوز',salades:'سلطات',plats:'أطباق',drinks:'مشروبات',extras:'إضافات'};
+
+const STATIC_CATALOG = [
+  {id:'s_pizza1',name:'MARGARITA',cat:'pizza',emoji:'🍕',desc:'Sauce tomate, mozzarella fraîche',badge:'',
+    sizes:[{label:'L',price:350},{label:'XL',price:700}],
+    sizesBlanche:[{label:'L',price:400},{label:'XL',price:800}]},
+  {id:'s_pizza2',name:'VÉGÉTARIENNE',cat:'pizza',emoji:'🍕',desc:'Légumes frais variés, fromage',badge:'',
+    sizes:[{label:'L',price:400},{label:'XL',price:800},{label:'XXL',price:1200}]},
+  {id:'s_pizza3',name:'VIANDE HACHEE',cat:'pizza',emoji:'🍕',desc:'Viande hachée grillée, fromage fondu',badge:'',
+    sizes:[{label:'L',price:500},{label:'XL',price:1000},{label:'XXL',price:1500}],
+    sizesBlanche:[{label:'L',price:550},{label:'XL',price:1100},{label:'XXL',price:1650}]},
+  {id:'s_pizza4',name:'POULET',cat:'pizza',emoji:'🍕',desc:'Poulet grillé, fromage fondu',badge:'',
+    sizes:[{label:'L',price:500},{label:'XL',price:1000},{label:'XXL',price:1350}],
+    sizesBlanche:[{label:'L',price:550},{label:'XL',price:1100},{label:'XXL',price:1650}]},
+  {id:'s_pizza5',name:'POULET FUMÉ',cat:'pizza',emoji:'🍕',desc:'Poulet fumé, gruyère',badge:'🔥',
+    sizes:[{label:'L',price:550},{label:'XL',price:1100},{label:'XXL',price:1650}],
+    sizesBlanche:[{label:'L',price:600},{label:'XL',price:1200},{label:'XXL',price:1800}]},
+  {id:'s_pizza6',name:'LÉGUMES POULET',cat:'pizza',emoji:'🍕',desc:'Poulet + légumes grillés',badge:'',
+    sizes:[{label:'L',price:500},{label:'XL',price:1000},{label:'XXL',price:1500}],
+    sizesBlanche:[{label:'L',price:550},{label:'XL',price:1100},{label:'XXL',price:1650}]},
+  {id:'s_b1',name:'LE GOURMAND',cat:'burger',emoji:'🍔',desc:'Burger classique fromage et sauce maison',badge:'',price:450},
+  {id:'s_b2',name:'LE DOUBLE GOURMAND',cat:'burger',emoji:'🍔',desc:'Double patty, double plaisir',badge:'',price:650},
+  {id:'s_b3',name:'LE GRUYÈRE',cat:'burger',emoji:'🍔',desc:'Burger au gruyère fondu',badge:'',price:600},
+  {id:'s_b4',name:'LE POULET PARFAIT',cat:'burger',emoji:'🍔',desc:'Filet de poulet croustillant',badge:'',price:550},
+  {id:'s_b5',name:'LE SMOKÉ',cat:'burger',emoji:'🍔',desc:'Poulet fumé et sauce spéciale',badge:'',price:600},
+  {id:'s_b6',name:'LE MÉLANGE ROYALE',cat:'burger',emoji:'🍔',desc:'Boeuf + poulet + double fromage',badge:'',price:650},
+  {id:'s_b7',name:'LE CAMEMBERT',cat:'burger',emoji:'🍔',desc:'Avec camembert grillé',badge:'',price:650},
+  {id:'s_b8',name:'LE CARNIVORE',cat:'burger',emoji:'🍔',desc:'Pour les vrais carnivores — XXL',badge:'🔥',price:800},
+  {id:'s_z1',name:'ZINGER POULET',cat:'zinger',emoji:'🍗',desc:'Filet de poulet croustillant Zinger',badge:'',price:500},
+  {id:'s_z2',name:'ZINGER VIANDE',cat:'zinger',emoji:'🍗',desc:'Zinger au steak haché',badge:'',price:550},
+  {id:'s_z3',name:'ZINGER MEXICAN',cat:'zinger',emoji:'🍗',desc:'Épicé mexicain avec jalapeño',badge:'🌶',price:550},
+  {id:'s_z4',name:'ZINGER CAMEMBERT',cat:'zinger',emoji:'🍗',desc:'Avec camembert fondu',badge:'',price:600},
+  {id:'s_z5',name:'ZINGER MIXTE',cat:'zinger',emoji:'🍗',desc:'Poulet + viande ensemble',badge:'',price:600},
+  {id:'s_z6',name:'ZINGER FUMÉ',cat:'zinger',emoji:'🍗',desc:'Poulet fumé sauce spéciale',badge:'',price:600},
+  {id:'s_z7',name:'ZINGER GRUYÈRE',cat:'zinger',emoji:'🍗',desc:'Avec gruyère fondu',badge:'',price:700},
+  {id:'s_t1',name:'TACOS SIMPLE',cat:'tacos',emoji:'🌮',desc:'Poulet ou viande, fromage, sauce maison',badge:'',
+    sizes:[{label:'M',price:400},{label:'L',price:500}]},
+  {id:'s_t2',name:'TACOS CHEESY',cat:'tacos',emoji:'🌮',desc:'Tacos au fromage double',badge:'',
+    sizes:[{label:'M',price:500},{label:'L',price:600}]},
+  {id:'s_t3',name:'TACOS CAMEMBERT',cat:'tacos',emoji:'🌮',desc:'Avec camembert grillé',badge:'',
+    sizes:[{label:'M',price:500},{label:'L',price:600}]},
+  {id:'s_t4',name:'TACOS FUMÉ',cat:'tacos',emoji:'🌮',desc:'Poulet fumé + fromage',badge:'🔥',
+    sizes:[{label:'M',price:500},{label:'L',price:600}]},
+  {id:'s_t5',name:'TACOS GRUYÈRE',cat:'tacos',emoji:'🌮',desc:'Gruyère fondu premium',badge:'',
+    sizes:[{label:'M',price:600},{label:'L',price:700}]},
+  {id:'s_t6',name:'TACOS 3 FROMAGES',cat:'tacos',emoji:'🌮',desc:'Mélange 3 fromages',badge:'⭐',
+    sizes:[{label:'M',price:600},{label:'L',price:700}]},
+  {id:'s_t7',name:'TACOS LA TOUTE',cat:'tacos',emoji:'🌮',desc:'Le tacos ultime — tout dedans',badge:'👑',
+    sizes:[{label:'L',price:800}]},
+  {id:'s_p1',name:'POUTINE POULET',cat:'poutine',emoji:'🍟',desc:'Frites + poulet + sauce + fromage',badge:'',
+    sizes:[{label:'M',price:500},{label:'XL',price:750}]},
+  {id:'s_p2',name:'POUTINE VIANDE',cat:'poutine',emoji:'🍟',desc:'Frites + viande + sauce',badge:'',
+    sizes:[{label:'M',price:550},{label:'XL',price:800}]},
+  {id:'s_p3',name:'POUTINE MEXICAN',cat:'poutine',emoji:'🍟',desc:'Frites épicées mexicaines',badge:'🌶',
+    sizes:[{label:'M',price:550},{label:'XL',price:800}]},
+  {id:'s_p4',name:'POUTINE CAMEMBERT',cat:'poutine',emoji:'🍟',desc:'Frites + camembert grillé',badge:'',
+    sizes:[{label:'M',price:650},{label:'XL',price:900}]},
+  {id:'s_p5',name:'POUTINE MIXTE',cat:'poutine',emoji:'🍟',desc:'Frites + poulet + viande',badge:'',
+    sizes:[{label:'M',price:600},{label:'XL',price:850}]},
+  {id:'s_p6',name:'POUTINE 3 FROMAGES',cat:'poutine',emoji:'🍟',desc:'Frites + 3 fromages',badge:'⭐',
+    sizes:[{label:'M',price:800},{label:'XL',price:1000}]},
+  {id:'s_f1',name:'FRITES',cat:'frites',emoji:'🍟',desc:'Frites fraîches maison',badge:'',price:150},
+  {id:'s_f2',name:'FRITES ÉPICIÉS',cat:'frites',emoji:'🍟',desc:'Frites épicées assaisonnées',badge:'',price:150},
+  {id:'s_f3',name:'FRITES GRATINÉ / CAMEMBERT',cat:'frites',emoji:'🍟',desc:'Frites gratinées au camembert',badge:'',price:300},
+  {id:'s_f4',name:'FRITES GRATINÉES FUMÉ',cat:'frites',emoji:'🍟',desc:'Frites + poulet fumé + fromage',badge:'🔥',price:350},
+  {id:'s_pd1',name:'PIDA POULET',cat:'pida',emoji:'🫓',desc:'Pida au poulet grillé et fromage',badge:'',price:550},
+  {id:'s_pd2',name:'PIDA VIANDE',cat:'pida',emoji:'🫓',desc:'Pida à la viande hachée',badge:'',price:600},
+  {id:'s_pd3',name:'PIDA MERGUEZ',cat:'pida',emoji:'🫓',desc:'Pida avec merguez grillée',badge:'',price:600},
+  {id:'s_pd4',name:'PIDA MEXICAN',cat:'pida',emoji:'🫓',desc:'Pida épicée au jalapeño',badge:'🌶',price:650},
+  {id:'s_pd5',name:'PIDA THON',cat:'pida',emoji:'🫓',desc:'Pida au thon et légumes',badge:'',price:650},
+  {id:'s_pd6',name:'PIDA MIXTE',cat:'pida',emoji:'🫓',desc:'Poulet + viande ensemble',badge:'',price:700},
+  {id:'s_pd7',name:'PIDA CAMEMBERT',cat:'pida',emoji:'🫓',desc:'Avec camembert grillé',badge:'',price:700},
+  {id:'s_pd8',name:'PIDA FUMÉE',cat:'pida',emoji:'🫓',desc:'Poulet fumé et fromage',badge:'🔥',price:700},
+  {id:'s_pd9',name:'PIDA 3 FROMAGES',cat:'pida',emoji:'🫓',desc:'Mélange 3 fromages premium',badge:'⭐',price:850},
+  {id:'s_pd10',name:'PIDA GRUYÈRE',cat:'pida',emoji:'🫓',desc:'Gruyère fondu premium',badge:'',price:800},
+  {id:'s_c1',name:'CALZONE POULET',cat:'calzone',emoji:'🥙',desc:'Soufflé calzone au poulet et fromage',badge:'',price:550},
+  {id:'s_c2',name:'CALZONE VIANDE',cat:'calzone',emoji:'🥙',desc:'Calzone à la viande hachée',badge:'',price:600},
+  {id:'s_c3',name:'CALZONE MERGUEZ',cat:'calzone',emoji:'🥙',desc:'Calzone avec merguez',badge:'',price:600},
+  {id:'s_c4',name:'CALZONE THON',cat:'calzone',emoji:'🥙',desc:'Calzone au thon',badge:'',price:650},
+  {id:'s_c5',name:'CALZONE MIXTE',cat:'calzone',emoji:'🥙',desc:'Poulet + viande',badge:'',price:650},
+  {id:'s_c6',name:'CALZONE CAMEMBERT',cat:'calzone',emoji:'🥙',desc:'Calzone avec camembert',badge:'',price:700},
+  {id:'s_c7',name:'CALZONE 3 FROMAGES',cat:'calzone',emoji:'🥙',desc:'3 fromages fondus',badge:'⭐',price:750},
+  {id:'s_n1',name:'NACHOS POULET',cat:'nachos',emoji:'🧀',desc:'Nachos avec poulet et sauce',badge:'',price:700},
+  {id:'s_sl1',name:'SALADE DE THON',cat:'salades',emoji:'🥗',desc:'Salade fraîche avec thon',badge:'',price:500},
+  {id:'s_sl2',name:'SALADE CESAR',cat:'salades',emoji:'🥗',desc:'Salade Caesar classique',badge:'',price:500},
+  {id:'s_sl3',name:'SALADE MAISON',cat:'salades',emoji:'🥗',desc:'Salade spéciale maison',badge:'⭐',price:700},
+  {id:'s_pl1',name:'ESCALOPE A LA CREME',cat:'plats',emoji:'🍽',desc:'Escalope de poulet à la crème',badge:'',price:900},
+  {id:'s_pl2',name:'TENDERS',cat:'plats',emoji:'🍽',desc:'Tenders de poulet croustillants',badge:'',price:850},
+  {id:'s_pl3',name:'ESCALOPE HACHE GRILLEE',cat:'plats',emoji:'🍽',desc:'Escalope de viande hachée grillée',badge:'',price:900},
+  {id:'s_pl4',name:'STECK HACHE A LA CREME',cat:'plats',emoji:'🍽',desc:'Steak haché sauce crème',badge:'',price:1000},
+  {id:'s_pl5',name:'FILLET GRILLE',cat:'plats',emoji:'🍽',desc:'Filet de poulet grillé',badge:'',price:1400},
+  {id:'s_pl6',name:'FILLET A LA CREME',cat:'plats',emoji:'🍽',desc:'Filet poulet sauce crème luxe',badge:'⭐',price:1500},
+  {id:'s_pl7',name:'GRATIN POULET',cat:'plats',emoji:'🍽',desc:'Gratin au poulet et fromage',badge:'',price:650},
+  {id:'s_pl8',name:'GRATIN VIANDE',cat:'plats',emoji:'🍽',desc:'Gratin à la viande hachée',badge:'',price:750},
+  {id:'s_pl9',name:'GRATIN MIXTE',cat:'plats',emoji:'🍽',desc:'Gratin poulet + viande',badge:'',price:850},
+  {id:'s_pl10',name:'PASTA BOLOGNAISE',cat:'plats',emoji:'🍝',desc:'Pâtes sauce bolognaise',badge:'',price:700},
+  {id:'s_pl11',name:'PASTA POULET A LA CREME',cat:'plats',emoji:'🍝',desc:'Pâtes poulet à la crème',badge:'',price:700},
+  {id:'s_pl12',name:'PASTA FUMÉ',cat:'plats',emoji:'🍝',desc:'Pâtes au poulet fumé',badge:'🔥',price:700},
+  {id:'s_pl13',name:'TAGLIATELLE POULET',cat:'plats',emoji:'🍝',desc:'Tagliatelle au poulet',badge:'',price:700},
+  {id:'s_pl14',name:'TAGLIATELLE VIANDE',cat:'plats',emoji:'🍝',desc:'Tagliatelle à la viande',badge:'',price:700},
+  {id:'s_dr1',name:'CANETTE',cat:'drinks',emoji:'🥤',desc:'Boisson gazeuse 33cl',badge:'',price:100},
+  {id:'s_dr2',name:'BOUTEILLE 33CL',cat:'drinks',emoji:'🥤',desc:'Bouteille 33cl',badge:'',price:70},
+  {id:'s_dr3',name:'BOUTEILLE 1L',cat:'drinks',emoji:'🥤',desc:'Grande bouteille 1 litre',badge:'',price:150},
+  {id:'s_dr4',name:'EAU MINERALE 33CL',cat:'drinks',emoji:'💧',desc:'Eau minérale 33cl fraîche',badge:'',price:30},
+  {id:'s_dr5',name:'EAU MINERALE 1L',cat:'drinks',emoji:'💧',desc:'Eau minérale 1 litre',badge:'',price:50},
+];
+
+const selectedSizes = {};
+const selectedSupps = {};
+
+const SUPPLEMENTS = {
+  pizza: {
+    label: '+ Supplément Pizza',
+    labelAr: '+ إضافات البيتزا',
+    options: [
+      {id:'',label:'— Aucun supplément —',labelAr:'— بدون إضافة —',price:0},
+      {id:'bordure_m',label:'Bordure Fromage (M) +150',labelAr:'حافة جبن M +150',price:150,sizeFilter:'M'},
+      {id:'bordure_l',label:'Bordure Fromage (L) +250',labelAr:'حافة جبن L +250',price:250,sizeFilter:'L'},
+      {id:'bordure_xl',label:'Bordure Fromage (XL) +350',labelAr:'حافة جبن XL +350',price:350,sizeFilter:'XL'},
+      {id:'gruyere_m',label:'Supp Gruyère (M) +300',labelAr:'إضافة غرويير M +300',price:300,sizeFilter:'M'},
+      {id:'gruyere_l',label:'Supp Gruyère (L) +600',labelAr:'إضافة غرويير L +600',price:600,sizeFilter:'L'},
+      {id:'gruyere_xl',label:'Supp Gruyère (XL) +900',labelAr:'إضافة غرويير XL +900',price:900,sizeFilter:'XL'},
+    ]
+  },
+  pida: {
+    label: '+ Supplément Pida',
+    labelAr: '+ إضافات البيدا',
+    options: [
+      {id:'',label:'— Aucun supplément —',labelAr:'— بدون إضافة —',price:0},
+      {id:'tranche_camembert',label:'Tranche Camembert +150',labelAr:'شريحة كاممبير +150',price:150},
+      {id:'tranche_gruyere',label:'Tranche Gruyère +200',labelAr:'شريحة غرويير +200',price:200},
+      {id:'tranche_mozza',label:'Tranche Mozza +150',labelAr:'شريحة موزاريلا +150',price:150},
+      {id:'camembert_roti',label:'Camembert Rôti +300',labelAr:'كاممبير مشوي +300',price:300},
+    ]
+  },
+  tacos: {
+    label: '+ Supplément Tacos',
+    labelAr: '+ إضافات التاكوس',
+    options: [
+      {id:'',label:'— Aucun supplément —',labelAr:'— بدون إضافة —',price:0},
+      {id:'gratinee',label:'Gratinée +150',labelAr:'غراتيني +150',price:150},
+      {id:'assiette_fromage',label:'Assiette Fromage au Four +250',labelAr:'طبق جبن في الفرن +250',price:250},
+    ]
+  }
+};
+
+function getSuppOptions(cat, isAr){
+  const suppDef = SUPPLEMENTS[cat];
+  if(!suppDef) return '';
+  const lbl = isAr ? suppDef.labelAr : suppDef.label;
+  const opts = suppDef.options.map(o=>`<option value="${o.id}" data-price="${o.price}">${isAr ? o.labelAr : o.label}</option>`).join('');
+  return `<span class="supp-label">${lbl}</span><select class="supp-select" onchange="selectSupp(this,'CARDKEY')">${opts}</select>`;
+}
+
+window.selectSupp=function(sel, cardKey){
+  const opt = sel.options[sel.selectedIndex];
+  selectedSupps[cardKey] = {id: opt.value, price: parseInt(opt.dataset.price)||0, label: opt.text};
+};
+
+function getItemPrice(item, sizeIndex){
+  if(item.sizes && item.sizes.length > 0){
+    const idx = sizeIndex !== undefined ? sizeIndex : 0;
+    return item.sizes[Math.min(idx, item.sizes.length-1)].price;
+  }
+  return item.price || 0;
+}
+
+function renderMenu(filter){
+  const grid=document.getElementById('menu-grid');
+  const isAr=currentLang==='ar';
+  const firestoreNames=new Set(MENU.map(m=>m.name));
+  const combined=[...MENU, ...STATIC_CATALOG.filter(s=>!firestoreNames.has(s.name))];
+  const items=filter==='tous'?combined:combined.filter(i=>i.cat===filter);
+  const empty=isAr?'لا توجد منتجات في هذه الفئة.':'Aucun produit dans cette catégorie.';
+  if(!items.length){grid.innerHTML=`<div style="text-align:center;padding:3rem;color:rgba(255,255,255,0.2);grid-column:1/-1">${empty}</div>`;return;}
+  grid.innerHTML=items.map((item,idx)=>{
+    const arData=MENU_AR[item.name]||{name:item.name,desc:item.desc};
+    const displayName=isAr?arData.name:item.name;
+    const displayDesc=isAr?(arData.desc||item.desc):item.desc;
+    const displayCat=isAr?(CAT_AR[item.cat]||item.cat):item.cat.toUpperCase();
+    const addLabel=isAr?'أضف':'+';
+    const hasSizes=item.sizes && item.sizes.length > 1;
+    const cardKey=item.id;
+    if(hasSizes && selectedSizes[cardKey]===undefined) selectedSizes[cardKey]=0;
+    const selIdx=hasSizes ? (selectedSizes[cardKey]||0) : 0;
+    const currentPrice=hasSizes ? item.sizes[Math.min(selIdx,item.sizes.length-1)].price : (item.price||0);
+
+    const sizeSelector = hasSizes ? `
+      <div class="size-toggle" style="${isAr?'direction:ltr':''}">
+        ${item.sizes.map((s,si)=>`<button class="size-btn${si===selIdx?' active':''}" onclick="selectSize('${cardKey}',${si},this)">${s.label}</button>`).join('')}
+      </div>` : '';
+
+    const suppHtml = SUPPLEMENTS[item.cat] ? getSuppOptions(item.cat, isAr).replace('CARDKEY', cardKey) : '';
+
+    return `
+    <div class="menu-card" style="${isAr?'direction:rtl;text-align:right':''}">
+      <div class="menu-card-img" style="${item.image?'padding:0;':''}">
+        ${item.image
+          ?`<img src="${item.image}" alt="${displayName}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:0;border-radius:0">`
+          :`<span style="font-size:3.2rem;z-index:1">${item.emoji||'🌮'}</span>`}
+        ${item.badge?`<div class="menu-card-badge">${item.badge}</div>`:''}
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat" style="${isAr?'font-family:Noto Sans Arabic,sans-serif':'font-family:inherit'}">${displayCat}</div>
+        <div class="menu-card-name" style="${isAr?'font-family:Noto Sans Arabic,sans-serif;font-size:1.1rem;font-weight:900':'font-family:inherit'}">${displayName}</div>
+        <div class="menu-card-desc" style="${isAr?'font-family:Noto Sans Arabic,sans-serif':'font-family:inherit'}">${displayDesc||''}</div>
+        ${sizeSelector}
+        ${suppHtml}
+        <div class="menu-card-footer">
+          <div class="menu-card-price-wrap">
+            ${hasSizes?`<div class="menu-card-price-label">${item.sizes[Math.min(selIdx,item.sizes.length-1)].label}</div>`:''}
+            <div class="menu-card-price" id="price-${cardKey}">${formatPrice(currentPrice)}</div>
+          </div>
+          <button class="add-btn" onclick="addToCartSized('${item.id||cardKey}')" style="${isAr?'font-size:0.75rem;width:42px':'font-family:inherit'}">${addLabel}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.formatPrice=function(p){return Number(p).toFixed(0)+' DA'};
+
+window.selectSize=function(cardKey,idx,btn){
+  selectedSizes[cardKey]=idx;
+  const toggle=btn.closest('.size-toggle');
+  toggle.querySelectorAll('.size-btn').forEach((b,i)=>{
+    b.classList.toggle('active',i===idx);
+  });
+  const firestoreNames=new Set(MENU.map(m=>m.name));
+  const combined=[...MENU,...STATIC_CATALOG.filter(s=>!firestoreNames.has(s.name))];
+  const item=combined.find(i=>(i.id||i.id)===cardKey);
+  if(item && item.sizes){
+    const priceEl=document.getElementById('price-'+cardKey);
+    if(priceEl) priceEl.textContent=formatPrice(item.sizes[Math.min(idx,item.sizes.length-1)].price);
+    const labelEl=priceEl&&priceEl.previousElementSibling;
+    if(labelEl&&labelEl.classList.contains('menu-card-price-label')) labelEl.textContent=item.sizes[Math.min(idx,item.sizes.length-1)].label;
+  }
+};
+
+window.addToCartSized=function(id){
+  const firestoreNames=new Set(MENU.map(m=>m.name));
+  const combined=[...MENU,...STATIC_CATALOG.filter(s=>!firestoreNames.has(s.name))];
+  const item=combined.find(i=>i.id===id);
+  if(!item)return;
+  const hasSizes=item.sizes&&item.sizes.length>0;
+  const selIdx=hasSizes?(selectedSizes[id]||0):0;
+  const basePrice=hasSizes?item.sizes[Math.min(selIdx,item.sizes.length-1)].price:(item.price||0);
+  const sizeLabel=hasSizes?item.sizes[Math.min(selIdx,item.sizes.length-1)].label:'';
+  const supp=selectedSupps[id];
+  const suppPrice=(supp&&supp.price)?supp.price:0;
+  const suppName=(supp&&supp.id&&supp.label&&supp.label!=='— Aucun supplément —'&&supp.label!=='— بدون إضافة —')?(' + '+supp.label.split(' +')[0]):'';
+  const price=basePrice+suppPrice;
+  const cartId=id+(sizeLabel?'_'+sizeLabel:'')+(supp&&supp.id?'_supp_'+supp.id:'');
+  const cartName=item.name+(sizeLabel?' ('+sizeLabel+')':'')+suppName;
+  const ex=cart.find(i=>i.id===cartId);
+  if(ex){ex.qty++}else{
+    cart.push({...item,id:cartId,name:cartName,price,qty:1,emoji:item.emoji||'🌮'});
+  }
+  saveCart();updateCartUI();
+  showToast('🌮',`${cartName} ajouté`,'#2D7A5E');
+};
+
+window.filterMenu=function(cat,btn){
+  currentFilter=cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(cat);
+};
+
+window.addToCart=function(id){
+  const firestoreNames=new Set(MENU.map(m=>m.name));
+  const combined=[...MENU,...STATIC_CATALOG.filter(s=>!firestoreNames.has(s.name))];
+  const item=combined.find(i=>i.id===id);
+  if(!item)return;
+  addToCartSized(id);
+};
+
+window.removeFromCart=function(id){
+  cart=cart.filter(i=>i.id!==id);
+  saveCart();updateCartUI();renderCartItems();
+};
+
+window.changeQty=function(id,delta){
+  const item=cart.find(i=>i.id===id);
+  if(!item)return;
+  item.qty+=delta;
+  if(item.qty<=0){removeFromCart(id);return}
+  saveCart();updateCartUI();renderCartItems();
+};
+
+function updateCartUI(){
+  document.getElementById('cart-count').textContent=cart.reduce((s,i)=>s+i.qty,0);
+}
+
+function getCartTotal(){return cart.reduce((s,i)=>s+(i.price*i.qty),0)}
+
+function renderCartItems(){
+  const c=document.getElementById('cart-items-container');
+  const f=document.getElementById('cart-footer');
+  if(!cart.length){
+    c.innerHTML='<div class="cart-empty"><div style="font-size:2.5rem">🛒</div><p>Panier vide</p></div>';
+    f.style.display='none';return;
+  }
+  f.style.display='block';
+  c.innerHTML=cart.map(item=>`
+    <div class="cart-item">
+      <div class="cart-item-emoji">
+        ${item.image?`<img src="${item.image}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`:`${item.emoji}`}
+      </div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${formatPrice(item.price*item.qty)}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty('${item.id}',-1)">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.id}',1)">+</button>
+          <button class="delete-item-btn" onclick="removeFromCart('${item.id}')">🗑</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  const total=getCartTotal();
+  document.getElementById('cart-subtotal').textContent=formatPrice(total);
+  document.getElementById('cart-total').textContent=formatPrice(total);
+}
+
+window.toggleCart=function(){
+  const s=document.getElementById('cart-sidebar');
+  const o=document.getElementById('cart-overlay');
+  if(!s.classList.contains('open'))renderCartItems();
+  s.classList.toggle('open');
+  o.classList.toggle('open');
+};
+
+window.openCheckout=function(){
+  if(!cart.length){showToast('❌','Panier vide','#FF4444');return}
+  toggleCart();
+  document.getElementById('checkout-summary').innerHTML=
+    '<h4>Récapitulatif</h4>'+
+    cart.map(i=>`<div class="order-item-line"><span>${i.name} ×${i.qty}</span><span>${formatPrice(i.price*i.qty)}</span></div>`).join('')+
+    `<div class="order-total-line"><span>TOTAL</span><span>${formatPrice(getCartTotal())}</span></div>`;
+  const tableBanner=document.getElementById('checkout-table-banner');
+  if(tableBanner){
+    if(window.currentTableNumber){
+      tableBanner.style.display='flex';
+      document.getElementById('checkout-table-label').textContent='TABLE '+window.currentTableNumber;
+    } else {
+      tableBanner.style.display='none';
+    }
+  }
+  document.getElementById('checkout-form-view').style.display='block';
+  document.getElementById('checkout-success-view').style.display='none';
+  document.getElementById('checkout-modal').classList.add('open');
+};
+
+window.closeCheckout=function(){
+  document.getElementById('checkout-modal').classList.remove('open');
+};
+
+const UPSELL_DRINKS=[
+  {id:'ud_can',name:'كانيت',emoji:'🥤',price:100},
+  {id:'ud_bot33',name:'بوتيل 33cl',emoji:'🥤',price:70},
+  {id:'ud_bot1l',name:'بوتيل 1L',emoji:'🥤',price:150},
+  {id:'ud_eau33',name:'ماء معدني 33cl',emoji:'💧',price:30},
+  {id:'ud_eau1l',name:'ماء معدني 1L',emoji:'💧',price:50},
+  {id:'ud_jus',name:'عصير',emoji:'🧃',price:120},
+];
+
+function renderDrinksUpsellGrid(){
+  const grid=document.getElementById('dum-drinks-grid');
+  grid.innerHTML=UPSELL_DRINKS.map(d=>`
+    <label class="dum-check-label" id="dum-lbl-${d.id}">
+      <input type="checkbox" id="dum-cb-${d.id}" value="${d.id}" onchange="syncDumLabel('${d.id}')">
+      <span class="dum-drink-name">${d.emoji} ${d.name}</span>
+      <span class="dum-price">${d.price} DA</span>
+    </label>
+  `).join('');
+}
+
+window.syncDumLabel=function(id){
+  const cb=document.getElementById('dum-cb-'+id);
+  document.getElementById('dum-lbl-'+id).classList.toggle('checked',cb.checked);
+};
+
+window.openDrinksUpsell=function(){
+  if(!cart.length){showToast('❌','Panier vide','#FF4444');return;}
+  renderDrinksUpsellGrid();
+  closeCheckout();
+  document.getElementById('drinks-upsell-modal').classList.add('open');
+};
+
+window.closeDrinksUpsell=function(){
+  document.getElementById('drinks-upsell-modal').classList.remove('open');
+};
+
+window.confirmWithDrinks=function(){
+  document.querySelectorAll('#dum-drinks-grid input[type=checkbox]:checked').forEach(cb=>{
+    const drink=UPSELL_DRINKS.find(d=>d.id===cb.value);
+    if(!drink)return;
+    const ex=cart.find(i=>i.id===drink.id);
+    if(ex){ex.qty++;}else{cart.push({...drink,qty:1,cat:'drinks'});}
+  });
+  saveCart();updateCartUI();
+  closeDrinksUpsell();
+  placeOrder();
+};
+
+window.skipDrinksAndConfirm=function(){
+  closeDrinksUpsell();
+  placeOrder();
+};
+
+window.renderAdminStats=function(){
+  const today=new Date().toDateString();
+  const tod=orders.filter(o=>new Date(o.date).toDateString()===today);
+  const pending=orders.filter(o=>o.status==='review'||o.status==='prep').length;
+  const kitchenPending=orders.filter(o=>o.confirmedByCashier&&o.status==='prep').length;
+  const badge=document.getElementById('cuisine-notif-badge');
+  if(badge){badge.style.display=kitchenPending>0?'inline-flex':'none';badge.textContent=kitchenPending;}
+  document.getElementById('stats-grid').innerHTML=`
+    <div class="stat-card"><div class="stat-label">Commandes aujourd'hui</div><div class="stat-value">${tod.length}</div><div class="stat-sub">Du jour</div></div>
+    <div class="stat-card"><div class="stat-label">En cours</div><div class="stat-value">${pending}</div><div class="stat-sub">À traiter</div></div>
+    <div class="stat-card"><div class="stat-label">En cuisine</div><div class="stat-value" style="color:var(--orange)">${kitchenPending}</div><div class="stat-sub">En préparation</div></div>
+    <div class="stat-card"><div class="stat-label">Total commandes</div><div class="stat-value">${orders.length}</div><div class="stat-sub">Depuis l'ouverture</div></div>
+    <div class="stat-card"><div class="stat-label">Produits</div><div class="stat-value">${MENU.length}</div><div class="stat-sub">Dans la carte</div></div>
+  `;
+};
+
+window.renderAdminOrders=function(){
+  renderAdminStats();
+  const list=document.getElementById('orders-list');
+  if(!orders.length){list.innerHTML='<div class="no-orders">📭 Aucune commande</div>';return}
+  const sL={review:'En attente',prep:'En préparation',ready:'Prêt',delivered:'Livré'};
+  const sC={review:'status-review',prep:'status-prep',ready:'status-ready',delivered:'status-delivered'};
+  list.innerHTML=orders.map(order=>{
+    const d=new Date(order.date);
+    const ds=d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    return `<div class="order-card">
+      <div class="order-card-header">
+        <div><div class="order-id">#${order.id}</div><div class="order-time">${ds}</div></div>
+        <span class="status-badge ${sC[order.status]}">${sL[order.status]}</span>
+      </div>
+      <div class="order-customer">${order.customer.name}</div>
+      <div class="order-phone">📞 ${order.customer.phone}</div>
+      ${order.customer.branch?`<div class="order-phone">🏬 ${order.customer.branch}</div>`:''}
+      <div class="order-address">📍 ${order.customer.address}</div>
+      ${order.customer.notes?`<div style="color:rgba(255,200,0,0.55);font-size:0.78rem;margin-top:0.3rem">📝 ${order.customer.notes}</div>`:''}
+      <div class="order-items-list">${order.items.map(i=>`<span class="order-item-chip">${i.emoji} ${i.name} ×${i.qty}</span>`).join('')}</div>
+      <div class="order-footer">
+        <div class="order-amount">TOTAL: <span>${formatPrice(order.total)}</span></div>
+        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+          <select class="status-select" onchange="updateOrderStatus('${order.id}',this.value)">
+            <option value="review" ${order.status==='review'?'selected':''}>⏳ En attente</option>
+            <option value="prep" ${order.status==='prep'?'selected':''}>🔥 En préparation</option>
+            <option value="ready" ${order.status==='ready'?'selected':''}>✅ Prêt</option>
+            <option value="delivered" ${order.status==='delivered'?'selected':''}>🚀 Livré</option>
+          </select>
+          <button class="del-order-btn" onclick="deleteOrder('${order.id}')">🗑 Supprimer</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+};
+
+window.updateOrderStatus=function(id,status){
+  const o=orders.find(o=>o.id===id);
+  if(o){o.status=status;saveOrders();renderAdminStats();}
+  const l={review:'En attente',prep:'En préparation',ready:'Prêt!',delivered:'Livré ✓'};
+  showToast('✅',`#${id} — ${l[status]}`,'#2D7A5E');
+};
+
+window.deleteOrder=function(id){
+  if(!confirm('حذف هذه الطلبية؟ سيتم الاحتفاظ بقيمتها في السجل المالي.'))return;
+  const o=orders.find(o=>o.id===id);
+  if(o){
+    const dateKey=new Date(o.date).toDateString();
+    const existing=allTimeSales.find(s=>s.date===dateKey);
+    if(existing){existing.total+=o.total;}
+    else{allTimeSales.push({date:dateKey,total:o.total});}
+    localStorage.setItem('t2l_sales',JSON.stringify(allTimeSales));
+  }
+  orders=orders.filter(o=>o.id!==id);
+  saveOrders();
+  renderAdminOrders();
+  showToast('🗑','طلبية محذوفة · الاموال محفوظة','#FF4444');
+};
+
+window.renderAdminProducts=function(){
+  const list=document.getElementById('admin-product-list');
+  if(!MENU.length){list.innerHTML='<div style="color:rgba(255,255,255,0.2);padding:2rem;text-align:center">Aucun produit.</div>';return}
+  list.innerHTML=MENU.map(item=>`
+    <div class="product-admin-card">
+      <div class="product-admin-emoji" style="${item.image?'overflow:hidden;padding:0;':''}">
+        ${item.image?`<img src="${item.image}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`:`${item.emoji}`}
+      </div>
+      <div class="product-admin-info">
+        <div class="product-admin-name">${item.name}</div>
+        <div class="product-admin-cat">${item.cat}</div>
+        <div class="product-admin-price">${formatPrice(item.price)}</div>
+        ${item.badge?`<div style="font-size:0.7rem;color:rgba(255,255,255,0.3);margin-top:0.2rem">${item.badge}</div>`:''}
+        <div class="product-admin-actions">
+          <button class="edit-prod-btn" onclick="editProduct('${item.id}')">✏️ Modifier</button>
+          <button class="del-prod-btn" onclick="deleteProduct('${item.id}')">🗑 Supprimer</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+};
+
+window.handleProductImage=function(input){
+  if(!input.files||!input.files[0])return;
+  const file=input.files[0];
+  if(file.size>2*1024*1024){showToast('❌','Image trop grande (max 2MB)','#FF4444');return}
+  document.getElementById('pf-image-status').textContent='Conversion en cours...';
+  const reader=new FileReader();
+  reader.onload=function(e){
+    currentProductImageBase64=e.target.result;
+    document.getElementById('pf-image-preview').style.display='block';
+    document.getElementById('pf-image-preview-img').src=currentProductImageBase64;
+    document.getElementById('pf-image-remove').style.display='inline-block';
+    document.getElementById('pf-image-status').textContent='✅ Image prête';
+  };
+  reader.readAsDataURL(file);
+};
+
+window.removeProductImage=function(){
+  currentProductImageBase64='';
+  document.getElementById('pf-image').value='';
+  document.getElementById('pf-image-preview').style.display='none';
+  document.getElementById('pf-image-preview-img').src='';
+  document.getElementById('pf-image-remove').style.display='none';
+  document.getElementById('pf-image-status').textContent='';
+};
+
+window.saveProduct=async function(){
+  const name=document.getElementById('pf-name').value.trim();
+  const price=parseFloat(document.getElementById('pf-price').value);
+  const cat=document.getElementById('pf-cat').value;
+  const emoji=document.getElementById('pf-emoji').value.trim()||'🌮';
+  const desc=document.getElementById('pf-desc').value.trim();
+  const badge=document.getElementById('pf-badge').value.trim()||'';
+  if(!name||isNaN(price)||price<0){showToast('❌','Nom et prix requis','#FF4444');return}
+  const btn=document.getElementById('pf-save-btn');
+  btn.disabled=true;btn.textContent='⏳ Enregistrement...';
+  try{
+    if(editingProductId!==null){
+      const updateData={name,price,cat,emoji,desc,badge};
+      if(currentProductImageBase64){updateData.image=currentProductImageBase64}
+      await updateDoc(doc(db,'products',editingProductId),updateData);
+      showToast('✅','Produit modifié','#2D7A5E');
+      cancelEditProduct();
+    } else {
+      await addDoc(collection(db,'products'),{name,price,cat,emoji,desc,badge,image:currentProductImageBase64,createdAt:Date.now()});
+      showToast('✅','Produit ajouté','#2D7A5E');
+    }
+    await loadMenuFromFirestore();
+    clearProductForm();
+    renderAdminProducts();
+    renderAdminStats();
+  } catch(e){
+    showToast('❌','Erreur Firebase: '+e.message,'#FF4444');
+  } finally{
+    btn.disabled=false;btn.textContent='✅ Enregistrer';
+  }
+};
+
+window.editProduct=function(id){
+  const item=MENU.find(m=>m.id===id);
+  if(!item)return;
+  editingProductId=id;
+  document.getElementById('pf-name').value=item.name;
+  document.getElementById('pf-price').value=item.price;
+  document.getElementById('pf-cat').value=item.cat;
+  document.getElementById('pf-emoji').value=item.emoji;
+  document.getElementById('pf-desc').value=item.desc;
+  document.getElementById('pf-badge').value=item.badge||'';
+  currentProductImageBase64=item.image||'';
+  if(item.image){
+    document.getElementById('pf-image-preview').style.display='block';
+    document.getElementById('pf-image-preview-img').src=item.image;
+    document.getElementById('pf-image-remove').style.display='inline-block';
+    document.getElementById('pf-image-status').textContent='✅ Image existante';
+  }
+  document.getElementById('product-form-title').textContent='✏️ MODIFIER LE PRODUIT';
+  document.getElementById('pf-cancel-btn').style.display='block';
+  document.getElementById('product-form-box').scrollIntoView({behavior:'smooth'});
+};
+
+window.cancelEditProduct=function(){
+  editingProductId=null;
+  clearProductForm();
+  document.getElementById('product-form-title').textContent='➕ AJOUTER UN PRODUIT';
+  document.getElementById('pf-cancel-btn').style.display='none';
+};
+
+function clearProductForm(){
+  ['pf-name','pf-price','pf-desc','pf-badge','pf-emoji'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  const catEl=document.getElementById('pf-cat');if(catEl)catEl.value='pizza';
+  removeProductImage();
+}
+
+window.deleteProduct=async function(id){
+  if(!confirm('Supprimer ce produit ?'))return;
+  try{
+    await deleteDoc(doc(db,'products',id));
+    await loadMenuFromFirestore();
+    renderAdminProducts();
+    renderAdminStats();
+    showToast('🗑','Produit supprimé','#FF4444');
+  } catch(e){
+    showToast('❌','Erreur suppression','#FF4444');
+  }
+};
+
+let toastTimer;
+window.showToast=function(icon,msg,color='#2D7A5E'){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-icon').textContent=icon;
+  document.getElementById('toast-msg').textContent=msg;
+  t.style.borderColor=color+'60';
+  clearTimeout(toastTimer);
+  t.classList.add('show');
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+};
+
+updateCartUI();
+loadMenuFromFirestore();
+
+(function(){
+  const params=new URLSearchParams(window.location.search);
+  const table=params.get('table');
+  if(table){
+    window.currentTableNumber=table;
+    const banner=document.getElementById('table-banner');
+    banner.style.display='flex';
+    document.getElementById('table-banner-num').textContent=table;
+    document.querySelector('.hero').style.paddingTop='80px';
+  }
+})();
+
+let lastOrderData=null;
+window.showOrderQR=function(){
+  if(!lastOrderData){showToast('❌','Aucune commande récente','#FF4444');return;}
+  const qrContainer=document.getElementById('order-qr-code');
+  qrContainer.innerHTML='';
+  const qrPayload=JSON.stringify({
+    id:lastOrderData.id,
+    table:lastOrderData.table||null,
+    ts:Date.now(),
+    v:2
+  });
+  new QRCode(qrContainer,{
+    text:qrPayload,
+    width:200,height:200,
+    colorDark:'#0D0D0D',colorLight:'#ffffff',
+    correctLevel:QRCode.CorrectLevel.H
+  });
+  document.getElementById('qr-order-info').innerHTML=`
+    <div class="qr-order-info-id">#${lastOrderData.id}</div>
+    <div class="qr-order-info-items">${lastOrderData.items.map(i=>`${i.emoji} ${i.name} ×${i.qty}`).join(' · ')}</div>
+    <div class="qr-order-info-total">TOTAL: ${formatPrice(lastOrderData.total)}</div>
+    ${window.currentTableNumber?`<div style="color:var(--orange);font-size:0.8rem;margin-top:0.5rem;font-weight:700">🪑 TABLE ${window.currentTableNumber}</div>`:''}
+  `;
+  document.getElementById('checkout-modal').classList.remove('open');
+  document.getElementById('qr-modal').classList.add('open');
+};
+
+window.closeQrModal=function(){
+  document.getElementById('qr-modal').classList.remove('open');
+};
+
+window.placeOrder=async function(){
+  const isTableMode=!!window.currentTableNumber;
+  const orderId='CMD-'+Date.now().toString().slice(-6);
+  const orderData={
+    id:orderId,
+    date:new Date().toISOString(),
+    customer:{
+      name:'Client',
+      phone:'—',
+      address:isTableMode?('Sur place — Table '+window.currentTableNumber):'Sur place',
+      branch:'',
+      notes:''
+    },
+    items:JSON.parse(JSON.stringify(cart)),
+    total:getCartTotal(),
+    status:'review',
+    table:window.currentTableNumber||null,
+    confirmedByCashier:false
+  };
+  try{
+    await addDoc(collection(db,'orders'),orderData);
+  }catch(e){console.warn('Firestore order save failed',e)}
+  orders.unshift(orderData);
+  saveOrders();
+  lastOrderData=orderData;
+  cart=[];saveCart();updateCartUI();
+  document.getElementById('success-order-id').textContent='#'+orderId;
+  document.getElementById('checkout-form-view').style.display='none';
+  document.getElementById('checkout-success-view').style.display='block';
+  setTimeout(()=>showOrderQR(),300);
+};
+
+let cashierScanner=null;
+window.startCashierScan=async function(){
+  const readerEl=document.getElementById('cashier-qr-reader');
+  const placeholder=document.getElementById('cashier-scan-placeholder');
+  const stopBtn=document.getElementById('cashier-stop-btn');
+  const box=document.getElementById('cashier-scanner-box');
+  readerEl.style.display='block';
+  placeholder.style.display='none';
+  stopBtn.style.display='inline-block';
+  box.classList.add('scanning');
+  cashierScanner=new Html5Qrcode('cashier-qr-reader');
+  try{
+    await cashierScanner.start(
+      {facingMode:'environment'},
+      {fps:10,qrbox:{width:250,height:250}},
+      async(decoded)=>{
+        await stopCashierScan();
+        handleCashierScan(decoded);
+      },
+      ()=>{}
+    );
+  }catch(e){
+    showToast('❌','Caméra non disponible: '+e,'#FF4444');
+    stopCashierScan();
+  }
+};
+
+window.stopCashierScan=async function(){
+  const readerEl=document.getElementById('cashier-qr-reader');
+  const placeholder=document.getElementById('cashier-scan-placeholder');
+  const stopBtn=document.getElementById('cashier-stop-btn');
+  const box=document.getElementById('cashier-scanner-box');
+  if(cashierScanner){
+    try{await cashierScanner.stop();cashierScanner.clear();}catch(e){}
+    cashierScanner=null;
+  }
+  readerEl.style.display='none';
+  placeholder.style.display='block';
+  stopBtn.style.display='none';
+  box.classList.remove('scanning');
+};
+
+async function handleCashierScan(decoded){
+  let parsed;
+  try{parsed=JSON.parse(decoded);}catch(e){showToast('❌','QR invalide','#FF4444');return}
+  const orderId=parsed.id;
+  if(!orderId){showToast('❌','QR non reconnu','#FF4444');return}
+  const resultDiv=document.getElementById('cashier-result');
+  resultDiv.style.display='block';
+  resultDiv.innerHTML='<div style="text-align:center;padding:2rem;color:rgba(255,255,255,0.4)">⏳ Recherche de la commande...</div>';
+  try{
+    const snap=await getDocs(query(collection(db,'orders')));
+    let found=null;
+    snap.forEach(d=>{if(d.data().id===orderId){found={docId:d.id,...d.data()}}});
+    if(!found){
+      found=orders.find(o=>o.id===orderId);
+    }
+    if(!found){resultDiv.innerHTML='<div style="text-align:center;padding:2rem;color:#FF4444">❌ Commande introuvable (#'+orderId+')</div>';return}
+    renderCashierOrder(found);
+  }catch(e){
+    const found=orders.find(o=>o.id===orderId);
+    if(found){renderCashierOrder(found);}
+    else{resultDiv.innerHTML='<div style="text-align:center;padding:2rem;color:#FF4444">❌ Erreur de connexion</div>';}
+  }
+}
+
+let lastScannedOrder=null;
+
+function renderCashierOrder(order){
+  lastScannedOrder=order;
+  const resultDiv=document.getElementById('cashier-result');
+  const sL={review:'En attente',prep:'En préparation',ready:'Prêt',delivered:'Livré'};
+  const confirmed=order.confirmedByCashier;
+  const isTableOrder=!!order.table;
+  resultDiv.innerHTML=`
+    <div class="scanned-order">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.8rem;flex-wrap:wrap;gap:0.5rem">
+        <div class="scanned-order-id">#${order.id}</div>
+        ${isTableOrder
+          ?`<span style="background:rgba(232,67,26,0.2);border:1.5px solid var(--orange);color:var(--orange);padding:0.35rem 1rem;border-radius:50px;font-family:'Bebas Neue',cursive;font-size:1.1rem;letter-spacing:2px">🪑 TABLE ${order.table}</span>`
+          :''}
+      </div>
+      <div class="scanned-customer">👤 ${order.customer.name}</div>
+      <div style="color:rgba(255,255,255,0.4);font-size:0.8rem;margin-bottom:0.2rem">📞 ${order.customer.phone}</div>
+      ${!isTableOrder&&order.customer.branch?`<div style="color:rgba(255,255,255,0.4);font-size:0.8rem;margin-bottom:0.2rem">🏬 ${order.customer.branch}</div>`:''}
+      ${!isTableOrder?`<div style="color:rgba(255,255,255,0.4);font-size:0.8rem">📍 ${order.customer.address||'—'}</div>`:''}
+      <div class="scanned-items" style="margin-top:0.9rem">${order.items.map(i=>`<span class="scanned-chip">${i.emoji} ${i.name} ×${i.qty}</span>`).join('')}</div>
+      ${order.customer.notes?`<div style="background:rgba(255,200,0,0.07);border:1px solid rgba(255,200,0,0.2);border-radius:8px;padding:0.5rem 0.8rem;font-size:0.75rem;color:rgba(255,200,0,0.7);margin-bottom:0.7rem">📝 ${order.customer.notes}</div>`:''}
+      <div class="scanned-total">TOTAL: <span>${formatPrice(order.total)}</span></div>
+      ${confirmed
+        ?`<div class="already-confirmed">✅ Déjà confirmé — ${sL[order.status]||''}</div>`
+        :`<button class="confirm-order-btn" onclick="confirmOrderByCashier('${order.docId||order.id}','${order.id}')">✅ Confirmer → Envoyer en cuisine</button>`
+      }
+      <button class="print-btn" onclick="printThermalReceipt()">🖨 Imprimer le reçu</button>
+      <button class="scanner-btn" style="width:100%;margin-top:0.7rem;background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.45);border:1px solid rgba(255,255,255,0.08)" onclick="document.getElementById('cashier-result').style.display='none';document.getElementById('cashier-scan-placeholder').style.display='block'">← Scanner un autre QR</button>
+    </div>
+  `;
+}
+
+window.confirmOrderByCashier=async function(docId,orderId){
+  const btn=document.querySelector('.confirm-order-btn');
+  if(btn){btn.disabled=true;btn.textContent='⏳ Confirmation...';}
+  try{
+    await updateDoc(doc(db,'orders',docId),{confirmedByCashier:true,status:'prep'});
+    showToast('✅',`#${orderId} → En cuisine!`,'#2D7A5E');
+    const lo=orders.find(o=>o.id===orderId);
+    if(lo){lo.confirmedByCashier=true;lo.status='prep';saveOrders();}
+    setTimeout(()=>printThermalReceipt(),400);
+    document.getElementById('cashier-result').style.display='none';
+  }catch(e){
+    showToast('❌','Erreur: '+e.message,'#FF4444');
+    if(btn){btn.disabled=false;btn.textContent='✅ Confirmer → Envoyer en cuisine';}
+  }
+};
+
+window.printThermalReceipt=function(){
+  const order=lastScannedOrder;
+  if(!order){showToast('❌','Aucune commande à imprimer','#FF4444');return;}
+
+  const d=new Date(order.date);
+  const dateStr=d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const isTable=!!order.table;
+
+  document.getElementById('r-order-id').textContent='#'+order.id;
+  document.getElementById('r-branch').textContent=order.customer.branch||'';
+  document.getElementById('r-datetime').textContent=dateStr;
+  document.getElementById('r-table-line').textContent=isTable?'🪑 TABLE '+order.table:'';
+  document.getElementById('r-footer-table').textContent=isTable?'Table '+order.table+' — Bon appétit!':'Bonne dégustation!';
+
+  const custDiv=document.getElementById('r-customer-info');
+  let custHTML=`<div class="r-row"><span>${order.customer.name}</span><span>📞 ${order.customer.phone}</span></div>`;
+  if(!isTable&&order.customer.address){
+    custHTML+=`<div style="font-size:11px;margin-top:2px">📍 ${order.customer.address}</div>`;
+  }
+  if(order.customer.notes){
+    custHTML+=`<div style="font-size:11px;margin-top:2px;font-weight:700">📝 ${order.customer.notes}</div>`;
+  }
+  custDiv.innerHTML=custHTML;
+
+  const itemsDiv=document.getElementById('r-items-list');
+  let itemsHTML='';
+  order.items.forEach(item=>{
+    const lineTotal=(item.price*item.qty).toFixed(2).replace('.',',')+' DA';
+    itemsHTML+=`<div class="r-row">
+      <span class="r-item-name">${item.emoji} ${item.name} x${item.qty}</span>
+      <span class="r-item-price">${lineTotal}</span>
+    </div>`;
+  });
+  itemsDiv.innerHTML=itemsHTML;
+
+  document.getElementById('r-total').textContent=order.total.toFixed(2).replace('.',',')+' DA';
+
+  const receipt=document.getElementById('thermal-receipt');
+  receipt.style.display='block';
+  setTimeout(()=>{
+    window.print();
+    setTimeout(()=>{receipt.style.display='none';},500);
+  },150);
+};
+
+let kitchenListener=null;
+let kitchenSoundOn=true;
+let knownKitchenOrders=new Set();
+
+window.startKitchenListen=function(){
+  if(kitchenListener)return;
+  const q=query(collection(db,'orders'),orderBy('date','desc'));
+  kitchenListener=onSnapshot(q,snap=>{
+    const kitchenOrders=[];
+    snap.forEach(d=>{
+      const o={docId:d.id,...d.data()};
+      if(o.confirmedByCashier&&o.status!=='delivered'){
+        kitchenOrders.push(o);
+        if(!knownKitchenOrders.has(o.id)&&knownKitchenOrders.size>0){
+          playKitchenSound();
+          knownKitchenOrders.add(o.id);
+        } else {
+          knownKitchenOrders.add(o.id);
+        }
+      }
+    });
+    const badge=document.getElementById('cuisine-notif-badge');
+    const cnt=kitchenOrders.filter(o=>o.status==='prep').length;
+    if(badge){badge.style.display=cnt>0?'inline-flex':'none';badge.textContent=cnt;}
+    renderKitchenOrders(kitchenOrders);
+  });
+};
+
+function renderKitchenOrders(kitchenOrders){
+  const grid=document.getElementById('kitchen-grid');
+  const pendingCount=kitchenOrders.filter(o=>o.status==='prep').length;
+  document.getElementById('kitchen-pending-count').textContent=pendingCount;
+  if(!kitchenOrders.length){
+    grid.innerHTML=`<div class="kitchen-empty"><div class="kitchen-empty-icon">🍽</div><div class="kitchen-empty-txt">AUCUNE COMMANDE</div><p style="color:rgba(255,255,255,0.2);font-size:0.8rem;margin-top:0.5rem">Les commandes confirmées apparaîtront ici</p></div>`;
+    return;
+  }
+  grid.innerHTML=kitchenOrders.map(o=>{
+    const d=new Date(o.date);
+    const timeStr=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    return `<div class="kitchen-card status-${o.status}">
+      <div class="kitchen-card-header">
+        <div class="kitchen-order-id">#${o.id}</div>
+        <div style="display:flex;gap:0.5rem;align-items:center">
+          ${o.table?`<span class="kitchen-table-badge">🪑 T${o.table}</span>`:''}
+          <span class="kitchen-time">${timeStr}</span>
+        </div>
+      </div>
+      <div class="kitchen-items">
+        ${o.items.map(i=>`
+          <div class="kitchen-item-row">
+            <div class="kitchen-item-name">${i.emoji} ${i.name}</div>
+            <div class="kitchen-item-qty">×${i.qty}</div>
+          </div>
+        `).join('')}
+      </div>
+      ${o.customer&&o.customer.notes?`<div class="kitchen-notes">📝 ${o.customer.notes}</div>`:''}
+      ${o.status==='prep'
+        ?`<button class="kitchen-ready-btn" onclick="kitchenMarkReady('${o.docId}','${o.id}')">✅ PRÊT</button>`
+        :`<div style="text-align:center;color:var(--green-light);font-weight:700;font-size:0.85rem;padding:0.5rem;letter-spacing:1px">✅ PRÊT</div>
+          <button class="kitchen-done-btn" onclick="kitchenMarkDone('${o.docId}','${o.id}')">🚀 Livré</button>`
+      }
+    </div>`;
+  }).join('');
+}
+
+window.kitchenMarkReady=async function(docId,orderId){
+  try{
+    await updateDoc(doc(db,'orders',docId),{status:'ready'});
+    showToast('✅',`#${orderId} PRÊT!`,'#2D7A5E');
+  }catch(e){showToast('❌','Erreur','#FF4444');}
+};
+
+window.kitchenMarkDone=async function(docId,orderId){
+  try{
+    await updateDoc(doc(db,'orders',docId),{status:'delivered'});
+    showToast('🚀',`#${orderId} Livré`,'#3DA07A');
+  }catch(e){showToast('❌','Erreur','#FF4444');}
+};
+
+function renderKitchenOrdersAdmin(){
+  const grid=document.getElementById('kitchen-grid-admin');
+  if(!grid)return;
+  const ko=orders.filter(o=>o.confirmedByCashier&&o.status!=='delivered');
+  const cnt=ko.filter(o=>o.status==='prep').length;
+  const countEl=document.getElementById('kitchen-admin-pending-count');
+  if(countEl) countEl.textContent=cnt;
+  if(!ko.length){
+    grid.innerHTML=`<div class="kitchen-empty"><div class="kitchen-empty-icon">🍽</div><div class="kitchen-empty-txt">AUCUNE COMMANDE</div></div>`;return;
+  }
+  grid.innerHTML=ko.map(o=>{
+    const d=new Date(o.date);
+    const timeStr=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    return `<div class="kitchen-card status-${o.status}">
+      <div class="kitchen-card-header">
+        <div class="kitchen-order-id">#${o.id}</div>
+        <div style="display:flex;gap:0.5rem;align-items:center">
+          ${o.table?`<span class="kitchen-table-badge">🪑 T${o.table}</span>`:''}
+          <span class="kitchen-time">${timeStr}</span>
+        </div>
+      </div>
+      <div class="kitchen-items">
+        ${o.items.map(i=>`<div class="kitchen-item-row"><div class="kitchen-item-name">${i.emoji||'🌮'} ${i.name}</div><div class="kitchen-item-qty">×${i.qty}</div></div>`).join('')}
+      </div>
+      ${o.customer&&o.customer.notes?`<div class="kitchen-notes">📝 ${o.customer.notes}</div>`:''}
+      ${o.status==='prep'
+        ?`<button class="kitchen-ready-btn" onclick="kitchenMarkReady('${o.docId||o.id}','${o.id}')">✅ PRÊT</button>`
+        :`<div style="text-align:center;color:var(--green-light);font-weight:700;font-size:0.85rem;padding:0.5rem;letter-spacing:1px">✅ PRÊT</div>
+          <button class="kitchen-done-btn" onclick="kitchenMarkDone('${o.docId||o.id}','${o.id}')">🚀 Livré</button>`}
+    </div>`;
+  }).join('');
+}
+
+function playKitchenSound(){
+  if(!kitchenSoundOn)return;
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    [440,550,660].forEach((freq,i)=>{
+      const o=ctx.createOscillator();
+      const g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);
+      o.frequency.value=freq;
+      o.type='sine';
+      g.gain.setValueAtTime(0,ctx.currentTime+i*0.15);
+      g.gain.linearRampToValueAtTime(0.3,ctx.currentTime+i*0.15+0.05);
+      g.gain.linearRampToValueAtTime(0,ctx.currentTime+i*0.15+0.2);
+      o.start(ctx.currentTime+i*0.15);
+      o.stop(ctx.currentTime+i*0.15+0.3);
+    });
+  }catch(e){}
+}
+
+window.toggleKitchenSound=function(){
+  kitchenSoundOn=!kitchenSoundOn;
+  const btn=document.getElementById('kitchen-sound-btn');
+  btn.textContent=kitchenSoundOn?'🔔':'🔕';
+  btn.classList.toggle('on',kitchenSoundOn);
+};
+
+window.renderTableQRs=function(){
+  const count=10;
+  const grid=document.getElementById('qr-table-grid');
+  grid.innerHTML='';
+  for(let i=1;i<=count;i++){
+    const card=document.createElement('div');
+    card.className='qr-table-card';
+    card.innerHTML=`<div class="qr-table-label">TABLE</div><div class="qr-table-num">${i}</div><div class="qr-mini-code" id="qr-mini-${i}"></div><div style="color:rgba(255,255,255,0.3);font-size:0.7rem;margin-top:0.6rem;letter-spacing:0.5px">Cliquer pour imprimer</div>`;
+    card.onclick=()=>showTableQRLarge(i);
+    grid.appendChild(card);
+    const baseUrl=window.location.href.split('?')[0];
+    new QRCode(document.getElementById(`qr-mini-${i}`),{
+      text:`${baseUrl}?table=${i}`,
+      width:72,height:72,
+      colorDark:'#0D0D0D',colorLight:'#ffffff',
+      correctLevel:QRCode.CorrectLevel.M
+    });
+  }
+};
+
+window.showTableQRLarge=function(tableNum){
+  const baseUrl=window.location.href.split('?')[0];
+  const url=`${baseUrl}?table=${tableNum}`;
+  const win=window.open('','_blank','width=420,height=560');
+  win.document.write(`<!DOCTYPE html><html><head><title>Table ${tableNum} — Tacos 2 Lyon</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Montserrat',Arial,sans-serif;text-align:center;padding:2.5rem 2rem;background:#fff;color:#0D0D0D}
+  .logo-txt{font-family:'Bebas Neue',cursive;font-size:1.3rem;letter-spacing:4px;color:#E8431A;margin-bottom:0.2rem}
+  .brand{font-size:0.75rem;color:#999;letter-spacing:2px;margin-bottom:1.5rem}
+  .table-label{font-family:'Bebas Neue',cursive;font-size:1rem;letter-spacing:4px;color:#999;margin-bottom:0.2rem}
+  .table-num{font-family:'Bebas Neue',cursive;font-size:5rem;color:#E8431A;letter-spacing:4px;line-height:1;margin-bottom:1.5rem}
+  #qr{display:inline-block;padding:1rem;background:#fff;border:3px solid #E8431A;border-radius:16px}
+  .instruction{font-size:0.78rem;color:#666;margin-top:1.2rem;line-height:1.6}
+  .url{font-size:0.6rem;color:#bbb;margin-top:1rem;word-break:break-all}
+  .print-btn{margin-top:1.5rem;background:#E8431A;color:#fff;border:none;padding:0.75rem 2.5rem;border-radius:50px;cursor:pointer;font-size:0.9rem;font-weight:700;font-family:'Montserrat',sans-serif;letter-spacing:1px}
+  @media print{.print-btn{display:none}}
+  </style></head>
+  <body>
+  <div class="logo-txt">TACOS 2 LYON</div>
+  <div class="brand">CHEZ MIMOZA</div>
+  <div class="table-label">TABLE</div>
+  <div class="table-num">${tableNum}</div>
+  <div id="qr"></div>
+  <p class="instruction">📱 Scannez pour commander<br>Commandez directement depuis votre table</p>
+  <p class="url">${url}</p>
+  <button class="print-btn" onclick="window.print()">🖨 Imprimer</button>
+  <script>new QRCode(document.getElementById('qr'),{text:'${url}',width:220,height:220,colorDark:'#0D0D0D',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});<\/script>
+  </body></html>`);
+};
+
+window.printAllTableQRs=function(){
+  const count=10;
+  const baseUrl=window.location.href.split('?')[0];
+  let cells='';
+  for(let i=1;i<=count;i++){
+    cells+=`<div class="cell" id="cell-${i}">
+      <div class="logo-txt">TACOS 2 LYON</div>
+      <div class="brand">CHEZ MIMOZA</div>
+      <div class="table-label">TABLE</div>
+      <div class="table-num">${i}</div>
+      <div id="qr-all-${i}" class="qr-box"></div>
+      <p class="instruction">📱 Scannez pour commander</p>
+    </div>`;
+  }
+  const win=window.open('','_blank');
+  win.document.write(`<!DOCTYPE html><html><head><title>QR Tables — Tacos 2 Lyon</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Montserrat',Arial,sans-serif;background:#fff}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .cell{text-align:center;padding:1.5rem 1rem;border:1px solid #eee;break-inside:avoid}
+  .logo-txt{font-family:'Bebas Neue',cursive;font-size:1rem;letter-spacing:3px;color:#E8431A}
+  .brand{font-size:0.6rem;color:#aaa;letter-spacing:2px;margin-bottom:0.8rem}
+  .table-label{font-family:'Bebas Neue',cursive;font-size:0.8rem;letter-spacing:3px;color:#999}
+  .table-num{font-family:'Bebas Neue',cursive;font-size:3.5rem;color:#E8431A;letter-spacing:3px;line-height:1;margin-bottom:0.8rem}
+  .qr-box{display:inline-block;padding:0.5rem;border:2px solid #E8431A;border-radius:10px;margin-bottom:0.5rem}
+  .instruction{font-size:0.65rem;color:#888}
+  .print-btn{display:block;margin:1.5rem auto;background:#E8431A;color:#fff;border:none;padding:0.7rem 2rem;border-radius:50px;cursor:pointer;font-size:0.9rem;font-weight:700}
+  @media print{.print-btn{display:none}.grid{display:grid}}
+  </style></head>
+  <body>
+  <button class="print-btn" onclick="window.print()">🖨 Imprimer toutes les tables</button>
+  <div class="grid">${cells}</div>
+  <script>
+  const base='${baseUrl}';
+  for(let i=1;i<=${count};i++){
+    new QRCode(document.getElementById('qr-all-'+i),{text:base+'?table='+i,width:140,height:140,colorDark:'#0D0D0D',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+  }
+  <\/script>
+  </body></html>`);
+};
+</script>
+</body>
+</html>
